@@ -53,7 +53,10 @@ public class ToolProvider implements McpToolProvider {
         "hello_world",
         "Use this tool when the user wants to say hello or greet someone by name.",
         List.of(new ToolParameter("name", "The name to greet.")),
-        prompt -> prompt.toLowerCase().contains("hello") || prompt.toLowerCase().contains("greet"),
+        prompt ->
+            prompt.toLowerCase().contains("hello")
+                || prompt.toLowerCase().contains("greet")
+                || prompt.toLowerCase().contains("hello_world"),
         (args, memoryKey) -> {
           final String name = args.path("name").asText();
           final JsonNodeFactory f = JsonNodeFactory.instance;
