@@ -4,7 +4,7 @@ Reference implementation of an MCP server built on `com.lantz:mcpserver`.
 Supports two transports selected by Spring Boot profile: **stdio** (default) and **http**.
 
 Exposes two tools:
-- **`hello_world`** — simplest possible tool; takes a `name`, returns `"Hello <name>!"`.
+- **`hello_world`** — simplest possible tool; takes a `name`, returns `"Hello <name>!"`. Disabled by default (`tools.hello-world.enabled=false`).
 - **`get_weather_forecast`** — current conditions + 3-day forecast via [wttr.in](https://wttr.in).
 
 ## Build
@@ -170,18 +170,24 @@ curl -s -X POST http://localhost:8080/mcp \
 
 ## ToolProvider
 
-Shared between both profiles — no `@Profile` annotation. Returns both tool definitions:
+Shared between both profiles — no `@Profile` annotation. Returns tool definitions based on configuration:
 
 ```java
 @Component
 public class ToolProvider implements McpToolProvider {
+
+    @Value("${tools.hello-world.enabled:false}")
+    private boolean helloWorldEnabled;
 
     @Override public String mcpServerName()    { return "weather-service"; }
     @Override public String mcpServerVersion() { return "1.0.0"; }
 
     @Override
     public List<ToolDefinition> toolDefinitions() {
-        return List.of(weatherTool(), helloWorldTool());
+        List<ToolDefinition> tools = new ArrayList<>();
+        tools.add(weatherTool());
+        if (helloWorldEnabled) tools.add(helloWorldTool());
+        return tools;
     }
 
     private ToolDefinition helloWorldTool() {
@@ -189,12 +195,15 @@ public class ToolProvider implements McpToolProvider {
             "hello_world",
             "Use this tool when the user wants to say hello or greet someone by name.",
             List.of(new ToolParameter("name", "The name to greet.")),
-            prompt -> prompt.toLowerCase().contains("hello") || prompt.toLowerCase().contains("greet"),
+            prompt -> prompt.toLowerCase().contains("hello")
+                || prompt.toLowerCase().contains("greet")
+                || prompt.toLowerCase().contains("hello_world"),
             (args, memoryKey) -> {
                 final String name = args.path("name").asText();
                 final JsonNodeFactory f = JsonNodeFactory.instance;
                 return f.arrayNode().add(f.objectNode().put("type", "text").put("text", "Hello " + name + "!"));
             });
+        // needsNarration defaults to false — result returned verbatim to the client
     }
 
     private ToolDefinition weatherTool() {
@@ -203,7 +212,8 @@ public class ToolProvider implements McpToolProvider {
             "Use this tool whenever the user asks about the weather...",
             List.of(new ToolParameter("location", "City name or landmark.")),
             prompt -> prompt.toLowerCase().contains("weather") || ...,
-            (args, key) -> fetchWeather(args)
+            (args, key) -> fetchWeather(args),
+            true   // needsNarration — structured markdown report; router narrates via LLM
         );
     }
     // fetchWeather() calls https://wttr.in/{location}?format=j1

@@ -31,6 +31,10 @@ public class ToolProvider implements McpToolProvider {
   @org.springframework.beans.factory.annotation.Value("${weather.units:us}")
   private String unitSystem;
 
+  /** When {@code false} (default), the hello_world tool is not registered. */
+  @org.springframework.beans.factory.annotation.Value("${tools.hello-world.enabled:false}")
+  private boolean helloWorldEnabled;
+
   private final ObjectMapper mapper = new ObjectMapper();
 
   @Override
@@ -45,7 +49,10 @@ public class ToolProvider implements McpToolProvider {
 
   @Override
   public List<ToolDefinition> toolDefinitions() {
-    return List.of(weatherTool(), helloWorldTool());
+    List<ToolDefinition> tools = new java.util.ArrayList<>();
+    tools.add(weatherTool());
+    if (helloWorldEnabled) tools.add(helloWorldTool());
+    return tools;
   }
 
   private ToolDefinition helloWorldTool() {
@@ -90,7 +97,8 @@ public class ToolProvider implements McpToolProvider {
               || lower.contains("wind")
               || lower.contains("climate");
         },
-        (args, memoryKey) -> fetchWeather(args));
+        (args, memoryKey) -> fetchWeather(args),
+        true);
   }
 
   private ArrayNode fetchWeather(JsonNode arguments) throws Exception {

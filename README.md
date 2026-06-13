@@ -7,8 +7,11 @@ Provides two tools:
 
 - **`hello_world`** — the simplest possible tool: takes a name, returns `"Hello <name>!"`.
   Demonstrates the minimal `ToolDefinition` structure with no external dependencies.
+  Result is returned verbatim (`needsNarration = false`).
+  **Disabled by default** — enable with `tools.hello-world.enabled=true`.
 - **`get_weather_forecast`** — returns current conditions and a 3-day forecast for any
   location using the free [wttr.in](https://wttr.in) API (no key required).
+  Result is narrated by an LLM before being returned (`needsNarration = true`).
 
 Supports two transports selected by Spring Boot profile:
 
@@ -163,6 +166,19 @@ Claude Code  ──HTTP──▶  POST http://localhost:8080/mcp
 
 The simplest possible MCP tool — no external calls, no configuration.
 
+**Disabled by default.** Enable via property:
+
+```properties
+# application.properties
+tools.hello-world.enabled=true
+```
+
+Or at launch:
+
+```bash
+java -jar mcpsample-1.0.0.jar --tools.hello-world.enabled=true
+```
+
 **Input**
 
 | Parameter | Type | Description |
@@ -183,12 +199,14 @@ private ToolDefinition helloWorldTool() {
         "hello_world",
         "Use this tool when the user wants to say hello or greet someone by name.",
         List.of(new ToolParameter("name", "The name to greet.")),
-        prompt -> prompt.toLowerCase().contains("hello") || prompt.toLowerCase().contains("greet"),
+        prompt -> prompt.toLowerCase().contains("hello")
+            || prompt.toLowerCase().contains("greet")
+            || prompt.toLowerCase().contains("hello_world"),
         (args, memoryKey) -> {
             final String name = args.path("name").asText();
             final JsonNodeFactory f = JsonNodeFactory.instance;
             return f.arrayNode().add(f.objectNode().put("type", "text").put("text", "Hello " + name + "!"));
-        });
+        });  // needsNarration defaults to false — result is passed through verbatim
 }
 ```
 
