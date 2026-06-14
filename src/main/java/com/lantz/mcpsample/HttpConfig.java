@@ -1,5 +1,8 @@
 package com.lantz.mcpsample;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
@@ -12,9 +15,35 @@ import org.springframework.context.annotation.Profile;
  * (spring-boot-starter-web), so no explicit bean registration is needed. The server listens on the
  * port configured by server.port (default 8080).
  *
+ * <p>Optional API-key auth: set {@code mcp.api-key} (and optionally {@code mcp.api-key-header},
+ * default {@code X-API-Key}) to require that header on every {@code /mcp} request. Left unset by
+ * default, so the endpoint is open. Clients built on {@code com.lantz:mcpclient} authenticate via
+ * {@code mcp.http.servers[N].headers[M]=X-API-Key: <key>}.
+ *
  * <p>Add to Claude Code (~/.claude/settings.json): { "mcpServers": { "weather": { "type": "http",
  * "url": "http://localhost:8080/mcp" } } }
  */
 @Configuration
 @Profile("http")
-public class HttpConfig {}
+public class HttpConfig {
+
+  /**
+   * Registers the API-key filter on {@code /mcp}, but only when {@code mcp.api-key} is configured
+   * to a non-blank value. When unset the registration is disabled, leaving the endpoint open.
+   *
+   * @param apiKey the expected API key; blank disables auth
+   * @param headerName the header carrying the key (default {@code X-API-Key})
+   * @return the filter registration
+   */
+  @Bean
+  public FilterRegistrationBean<ApiKeyAuthFilter> mcpApiKeyFilter(
+      @Value("${mcp.api-key:}") final String apiKey,
+      @Value("${mcp.api-key-header:X-API-Key}") final String headerName) {
+    final boolean enabled = apiKey != null && !apiKey.isBlank();
+    final FilterRegistrationBean<ApiKeyAuthFilter> registration = new FilterRegistrationBean<>();
+    registration.setFilter(new ApiKeyAuthFilter(apiKey, headerName));
+    registration.addUrlPatterns("/mcp");
+    registration.setEnabled(enabled);
+    return registration;
+  }
+}

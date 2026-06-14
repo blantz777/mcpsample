@@ -16,7 +16,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * the Spring context.
  */
 @SpringBootApplication
-public class McpSampleApplication {
+public final class McpSampleApplication {
+
+  private McpSampleApplication() {}
 
   public static void main(final String[] args) {
     SpringApplication.run(McpSampleApplication.class, args);
