@@ -2,7 +2,6 @@ package com.lantz.mcpsample;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.lantz.mcpserver.config.McpToolProvider;
 import com.lantz.mcpserver.pojo.ToolDefinition;
@@ -112,16 +111,20 @@ public class ToolProvider implements McpToolProvider {
               || lower.contains("wind")
               || lower.contains("climate");
         },
-        (args, memoryKey) -> fetchWeather(args),
-        true);
+        (args, memoryKey) -> {
+          String location = args.path("location").asText("").strip();
+          if (location.isEmpty()) {
+            throw new IllegalArgumentException("'location' is required");
+          }
+          String summary = fetchWeather(location);
+          JsonNodeFactory factory = JsonNodeFactory.instance;
+          return factory
+              .arrayNode()
+              .add(factory.objectNode().put("type", "text").put("text", summary));
+        });
   }
 
-  private ArrayNode fetchWeather(final JsonNode arguments) throws Exception {
-    String location = arguments.path("location").asText("").strip();
-    if (location.isEmpty()) {
-      throw new IllegalArgumentException("'location' is required");
-    }
-
+  public String fetchWeather(final String location) throws Exception {
     String url = "https://wttr.in/" + location.replace(" ", "+") + "?format=j1";
 
     HttpRequest request =
@@ -140,10 +143,7 @@ public class ToolProvider implements McpToolProvider {
     }
 
     JsonNode data = mapper.readTree(response.body());
-    String summary = formatWeather(location, data);
-
-    JsonNodeFactory factory = JsonNodeFactory.instance;
-    return factory.arrayNode().add(factory.objectNode().put("type", "text").put("text", summary));
+    return formatWeather(location, data);
   }
 
   private String formatWeather(final String location, final JsonNode data) {
