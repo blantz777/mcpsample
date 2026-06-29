@@ -18,8 +18,9 @@ import org.springframework.stereotype.Component;
 /**
  * MCP tool provider exposing the weather forecast and hello world tools.
  *
- * <p>Weather uses wttr.in (https://wttr.in) — free, no API key required. Example:
- * https://wttr.in/London?format=j1
+ * <p>Weather uses Open-Meteo (https://open-meteo.com) — free, no API key, ~100-300 ms responses.
+ * Two calls: geocoding-api.open-meteo.com resolves the location to lat/lon, then api.open-meteo.com
+ * returns current conditions and a 3-day daily forecast.
  */
 @Component
 public class ToolProvider implements McpToolProvider {
@@ -32,9 +33,6 @@ public class ToolProvider implements McpToolProvider {
 
   /** Initial capacity for the forecast {@link StringBuilder}, sized to a typical report. */
   private static final int REPORT_CAPACITY = 512;
-
-  /** The hourly entry time, in {@code HHmm} form, used as the midday summary. */
-  private static final String MIDDAY_TIME = "1200";
 
   /**
    * Unit system for the weather report. Anything other than {@code "metric"} (the default) yields
@@ -125,187 +123,179 @@ public class ToolProvider implements McpToolProvider {
   }
 
   public String fetchWeather(final String location) throws Exception {
-    String url = "https://wttr.in/" + location.replace(" ", "+") + "?format=j1";
+    boolean usUnits = !"metric".equalsIgnoreCase(unitSystem);
 
+    // Step 1: geocode the location name → lat/lon + timezone
+    String geoUrl =
+        "https://geocoding-api.open-meteo.com/v1/search?name="
+            + location.replace(" ", "+")
+            + "&count=1&language=en&format=json";
+    JsonNode geoData = fetch(geoUrl);
+    JsonNode results = geoData.path("results");
+    if (!results.isArray() || results.isEmpty()) {
+      throw new IllegalStateException("Location not found: " + location);
+    }
+    JsonNode place = results.get(0);
+    double lat = place.path("latitude").asDouble();
+    double lon = place.path("longitude").asDouble();
+    String timezone = place.path("timezone").asText("auto");
+    String resolvedName = place.path("name").asText(location);
+    String country = place.path("country").asText("");
+
+    // Step 2: fetch current conditions + 3-day daily forecast
+    String tempUnit = usUnits ? "fahrenheit" : "celsius";
+    String windUnit = usUnits ? "mph" : "kmh";
+    String forecastUrl =
+        "https://api.open-meteo.com/v1/forecast"
+            + "?latitude="
+            + lat
+            + "&longitude="
+            + lon
+            + "&current=temperature_2m,relative_humidity_2m,apparent_temperature"
+            + ",weather_code,wind_speed_10m,wind_direction_10m,visibility"
+            + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
+            + ",sunrise,sunset,precipitation_probability_max"
+            + "&temperature_unit="
+            + tempUnit
+            + "&wind_speed_unit="
+            + windUnit
+            + "&precipitation_unit="
+            + (usUnits ? "inch" : "mm")
+            + "&timezone="
+            + timezone.replace("/", "%2F")
+            + "&forecast_days=3";
+    JsonNode forecast = fetch(forecastUrl);
+
+    return formatWeather(resolvedName, country, usUnits, forecast);
+  }
+
+  private JsonNode fetch(final String url) throws Exception {
     HttpRequest request =
         HttpRequest.newBuilder()
             .uri(URI.create(url))
             .header("User-Agent", "mcpsample-weather-tool/1.0")
-            .timeout(Duration.ofSeconds(15))
+            .timeout(Duration.ofSeconds(10))
             .GET()
             .build();
-
     HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
-
     if (response.statusCode() != HTTP_OK) {
-      throw new IllegalStateException(
-          "Weather service returned HTTP " + response.statusCode() + " for location: " + location);
+      throw new IllegalStateException("HTTP " + response.statusCode() + " from: " + url);
     }
-
-    JsonNode data = mapper.readTree(response.body());
-    return formatWeather(location, data);
+    return mapper.readTree(response.body());
   }
 
-  private String formatWeather(final String location, final JsonNode data) {
-    // Fahrenheit is the default; only an explicit "metric" setting switches to Celsius.
-    boolean usUnits = !"metric".equalsIgnoreCase(unitSystem);
-    StringBuilder builder = new StringBuilder(REPORT_CAPACITY);
-    builder.append("# Weather for ").append(location).append("\n\n");
+  private String formatWeather(
+      final String name, final String country, final boolean usUnits, final JsonNode data) {
+    StringBuilder b = new StringBuilder(REPORT_CAPACITY);
+    String header = country.isEmpty() ? name : name + ", " + country;
+    b.append("# Weather for ").append(header).append("\n\n");
 
-    appendCurrentConditions(builder, data, usUnits);
-    appendForecast(builder, data, usUnits);
-    appendNearestArea(builder, data);
+    appendCurrent(b, data.path("current"), usUnits);
+    appendForecast(b, data.path("daily"), usUnits);
 
-    return builder.toString().strip();
+    return b.toString().strip();
   }
 
-  private void appendCurrentConditions(
-      final StringBuilder builder, final JsonNode data, final boolean usUnits) {
-    JsonNode current = data.path("current_condition").get(0);
-    if (current == null) {
-      return;
-    }
-    builder.append("## Current Conditions\n");
-    if (usUnits) {
-      builder
-          .append("- **Temperature:** ")
-          .append(current.path("temp_F").asText("?"))
-          .append("°F (")
-          .append(current.path("temp_C").asText("?"))
-          .append("°C)\n- **Feels like:** ")
-          .append(current.path("FeelsLikeF").asText("?"))
-          .append("°F\n");
-    } else {
-      builder
-          .append("- **Temperature:** ")
-          .append(current.path("temp_C").asText("?"))
-          .append("°C (")
-          .append(current.path("temp_F").asText("?"))
-          .append("°F)\n- **Feels like:** ")
-          .append(current.path("FeelsLikeC").asText("?"))
-          .append("°C\n");
-    }
-    builder
+  private void appendCurrent(final StringBuilder b, final JsonNode cur, final boolean usUnits) {
+    if (cur.isMissingNode()) return;
+    String tempUnit = usUnits ? "°F" : "°C";
+    String windUnit = usUnits ? "mph" : "km/h";
+    b.append("## Current Conditions\n")
+        .append("- **Temperature:** ")
+        .append(cur.path("temperature_2m").asText("?"))
+        .append(tempUnit)
+        .append('\n')
+        .append("- **Feels like:** ")
+        .append(cur.path("apparent_temperature").asText("?"))
+        .append(tempUnit)
+        .append('\n')
         .append("- **Description:** ")
-        .append(descriptionOf(current))
-        .append("\n- **Humidity:** ")
-        .append(current.path("humidity").asText("?"))
-        .append("%\n");
-    if (usUnits) {
-      builder
-          .append("- **Wind:** ")
-          .append(current.path("windspeedMiles").asText("?"))
-          .append(" mph ")
-          .append(current.path("winddir16Point").asText(""))
-          .append("\n- **Visibility:** ")
-          .append(current.path("visibilityMiles").asText("?"))
-          .append(" mi\n\n");
-    } else {
-      builder
-          .append("- **Wind:** ")
-          .append(current.path("windspeedKmph").asText(""))
-          .append("\n- **Visibility:** ")
-          .append(current.path("visibility").asText("?"))
-          .append(" km\n\n");
-    }
+        .append(wmoDescription(cur.path("weather_code").asInt(-1)))
+        .append('\n')
+        .append("- **Humidity:** ")
+        .append(cur.path("relative_humidity_2m").asText("?"))
+        .append("%\n")
+        .append("- **Wind:** ")
+        .append(Math.round(cur.path("wind_speed_10m").asDouble(0)))
+        .append(' ')
+        .append(windUnit)
+        .append(" from ")
+        .append(windDirection(cur.path("wind_direction_10m").asInt(0)))
+        .append('\n')
+        .append("- **Visibility:** ")
+        .append(
+            usUnits
+                ? Math.round(cur.path("visibility").asDouble(0) / 5280.0) + " mi"
+                : Math.round(cur.path("visibility").asDouble(0) / 1000.0) + " km")
+        .append("\n\n");
   }
 
-  private void appendForecast(
-      final StringBuilder builder, final JsonNode data, final boolean usUnits) {
-    JsonNode weather = data.path("weather");
-    if (!weather.isArray() || weather.isEmpty()) {
-      return;
-    }
-    builder.append("## 3-Day Forecast\n\n");
-    for (JsonNode day : weather) {
-      appendForecastDay(builder, day, usUnits);
-    }
-  }
+  private void appendForecast(final StringBuilder b, final JsonNode daily, final boolean usUnits) {
+    if (daily.isMissingNode()) return;
+    JsonNode dates = daily.path("time");
+    JsonNode maxTemps = daily.path("temperature_2m_max");
+    JsonNode minTemps = daily.path("temperature_2m_min");
+    JsonNode codes = daily.path("weather_code");
+    JsonNode sunrises = daily.path("sunrise");
+    JsonNode sunsets = daily.path("sunset");
+    JsonNode precip = daily.path("precipitation_probability_max");
+    String tempUnit = usUnits ? "°F" : "°C";
 
-  private void appendForecastDay(
-      final StringBuilder builder, final JsonNode day, final boolean usUnits) {
-    builder.append("**").append(day.path("date").asText("?")).append("**\n");
-    if (usUnits) {
-      builder
+    b.append("## 3-Day Forecast\n\n");
+    for (int i = 0; i < dates.size(); i++) {
+      b.append("**")
+          .append(dates.get(i).asText())
+          .append("**\n")
           .append("- High: ")
-          .append(day.path("maxtempF").asText("?"))
-          .append("°F / Low: ")
-          .append(day.path("mintempF").asText("?"))
-          .append("°F\n");
-    } else {
-      builder
-          .append("- High: ")
-          .append(day.path("maxtempC").asText("?"))
-          .append("°C / Low: ")
-          .append(day.path("mintempC").asText("?"))
-          .append("°C\n");
-    }
-    builder
-        .append("- Sunrise: ")
-        .append(day.path("astronomy").get(0).path("sunrise").asText("?"))
-        .append("\n- Sunset: ")
-        .append(day.path("astronomy").get(0).path("sunset").asText("?"))
-        .append('\n');
-
-    appendMidday(builder, day, usUnits);
-    builder.append('\n');
-  }
-
-  private void appendMidday(
-      final StringBuilder builder, final JsonNode day, final boolean usUnits) {
-    JsonNode hourly = day.path("hourly");
-    if (!hourly.isArray()) {
-      return;
-    }
-    for (JsonNode hour : hourly) {
-      if (MIDDAY_TIME.equals(hour.path("time").asText(""))) {
-        String midTemp =
-            usUnits ? hour.path("tempF").asText("?") + "°F" : hour.path("tempC").asText("?") + "°C";
-        builder
-            .append("- Midday: ")
-            .append(descriptionOf(hour))
-            .append(", ")
-            .append(midTemp)
-            .append(", ")
-            .append(hour.path("chanceofrain").asText("0"))
-            .append("% rain chance\n");
-      }
+          .append(maxTemps.get(i).asText("?"))
+          .append(tempUnit)
+          .append(" / Low: ")
+          .append(minTemps.get(i).asText("?"))
+          .append(tempUnit)
+          .append('\n')
+          .append("- ")
+          .append(wmoDescription(codes.get(i).asInt(-1)))
+          .append('\n')
+          .append("- Precip chance: ")
+          .append(precip.get(i).asText("0"))
+          .append("%\n")
+          .append("- Sunrise: ")
+          .append(sunrises.get(i).asText("?"))
+          .append(" / Sunset: ")
+          .append(sunsets.get(i).asText("?"))
+          .append("\n\n");
     }
   }
 
-  private void appendNearestArea(final StringBuilder builder, final JsonNode data) {
-    JsonNode nearest = data.path("nearest_area");
-    if (!nearest.isArray() || nearest.isEmpty()) {
-      return;
-    }
-    JsonNode area = nearest.get(0);
-    String city = textOf(area.path("areaName"));
-    String country = textOf(area.path("country"));
-    if (!city.isEmpty() || !country.isEmpty()) {
-      builder.append("*Showing weather for: ").append(city);
-      if (!country.isEmpty()) builder.append(", ").append(country);
-      builder.append("*\n");
-    }
+  private static String wmoDescription(final int code) {
+    return switch (code) {
+      case 0 -> "Clear sky";
+      case 1 -> "Mainly clear";
+      case 2 -> "Partly cloudy";
+      case 3 -> "Overcast";
+      case 45, 48 -> "Fog";
+      case 51 -> "Light drizzle";
+      case 53 -> "Moderate drizzle";
+      case 55 -> "Dense drizzle";
+      case 61 -> "Slight rain";
+      case 63 -> "Moderate rain";
+      case 65 -> "Heavy rain";
+      case 71 -> "Slight snow";
+      case 73 -> "Moderate snow";
+      case 75 -> "Heavy snow";
+      case 77 -> "Snow grains";
+      case 80 -> "Slight showers";
+      case 81 -> "Moderate showers";
+      case 82 -> "Violent showers";
+      case 85, 86 -> "Snow showers";
+      case 95 -> "Thunderstorm";
+      case 96, 99 -> "Thunderstorm with hail";
+      default -> "Unknown";
+    };
   }
 
-  private String descriptionOf(final JsonNode node) {
-    JsonNode desc = node.path("weatherDesc");
-    String description;
-    if (desc.isArray() && !desc.isEmpty()) {
-      description = desc.get(0).path("value").asText("");
-    } else {
-      description = node.path("weatherDesc").asText("Unknown");
-    }
-    return description;
-  }
-
-  private String textOf(final JsonNode node) {
-    String text;
-    if (node.isArray() && !node.isEmpty()) {
-      text = node.get(0).path("value").asText("");
-    } else {
-      text = node.asText("");
-    }
-    return text;
+  private static String windDirection(final int degrees) {
+    String[] dirs = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+    return dirs[(int) Math.round(degrees / 45.0) % 8];
   }
 }
