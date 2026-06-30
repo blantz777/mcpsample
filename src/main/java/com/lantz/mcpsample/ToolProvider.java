@@ -125,10 +125,14 @@ public class ToolProvider implements McpToolProvider {
   public String fetchWeather(final String location) throws Exception {
     boolean usUnits = !"metric".equalsIgnoreCase(unitSystem);
 
-    // Step 1: geocode the location name → lat/lon + timezone
+    // Step 1: geocode the location name → lat/lon + timezone.
+    // Strip everything after the first comma (e.g. ", NV" or ", California") since the
+    // Open-Meteo geocoding API searches by city name only and returns no results for
+    // "Las Vegas, NV" but finds "Las Vegas" fine.
+    String cityName = location.contains(",") ? location.split(",")[0].strip() : location;
     String geoUrl =
         "https://geocoding-api.open-meteo.com/v1/search?name="
-            + location.replace(" ", "+")
+            + java.net.URLEncoder.encode(cityName, java.nio.charset.StandardCharsets.UTF_8)
             + "&count=1&language=en&format=json";
     JsonNode geoData = fetch(geoUrl);
     JsonNode results = geoData.path("results");
