@@ -165,7 +165,7 @@ curl -s -X POST http://localhost:8080/mcp \
 
 | Dependency | Role |
 |---|---|
-| `com.lantz:mcpserver:1.2.0` | MCP protocol, both transports, auto-configuration |
+| `com.lantz:mcpserver:1.5.0` | MCP protocol, both transports, auto-configuration |
 | `spring-boot-starter-web` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider
