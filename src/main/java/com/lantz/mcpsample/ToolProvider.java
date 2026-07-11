@@ -66,17 +66,30 @@ public class ToolProvider implements McpToolProvider {
     return tools;
   }
 
+  /** Name used when the (optional) {@code name} argument is omitted or blank. */
+  private static final String DEFAULT_GREETEE = "Stranger";
+
   private ToolDefinition helloWorldTool() {
     return ToolDefinition.of(
         "hello_world",
-        "Use this tool when the user wants to say hello or greet someone by name.",
-        List.of(new ToolParameter("name", "The name to greet.")),
+        "Use this tool when the user wants to say hello or greet someone by name. "
+            + "The name is optional — if omitted, greets \""
+            + DEFAULT_GREETEE
+            + "\".",
+        List.of(
+            new ToolParameter(
+                "name",
+                "The name to greet. Optional — defaults to \"" + DEFAULT_GREETEE + "\" if omitted.",
+                true)),
         prompt ->
             prompt.toLowerCase(Locale.ROOT).contains("hello")
                 || prompt.toLowerCase(Locale.ROOT).contains("greet")
                 || prompt.toLowerCase(Locale.ROOT).contains("hello_world"),
         (args, memoryKey) -> {
-          final String name = args.path("name").asText();
+          // "name" is optional, so read it with a blank default rather than the strict
+          // required-argument helpers other tools use — an absent/blank optional argument
+          // is expected, not an error.
+          final String name = args.path("name").asText(DEFAULT_GREETEE).strip();
           final JsonNodeFactory factory = JsonNodeFactory.instance;
           return factory
               .arrayNode()
