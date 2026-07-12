@@ -25,6 +25,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class ToolProvider implements McpToolProvider {
 
+  /** Creates the provider; Spring populates {@code @Value} fields after construction. */
+  public ToolProvider() {}
+
   private static final HttpClient HTTP =
       HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
@@ -135,6 +138,20 @@ public class ToolProvider implements McpToolProvider {
         });
   }
 
+  /**
+   * Fetches current conditions and a 3-day forecast for {@code location} from Open-Meteo and
+   * renders them as a markdown report.
+   *
+   * <p>Two HTTP calls are made: the geocoding API resolves {@code location} to a latitude/longitude
+   * and timezone (only the part before the first comma is sent, since the geocoding API matches by
+   * city name only), then the forecast API returns current conditions plus daily highs/lows for the
+   * next three days, in the units selected by {@link #unitSystem}.
+   *
+   * @param location city name, address, or landmark to look up
+   * @return a markdown-formatted weather report
+   * @throws Exception if the location cannot be resolved, either HTTP call fails or returns a
+   *     non-200 status, or the response cannot be parsed
+   */
   public String fetchWeather(final String location) throws Exception {
     boolean usUnits = !"metric".equalsIgnoreCase(unitSystem);
 

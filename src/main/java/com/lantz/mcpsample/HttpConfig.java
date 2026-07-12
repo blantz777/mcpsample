@@ -27,6 +27,9 @@ import org.springframework.context.annotation.Profile;
 @Profile("http")
 public class HttpConfig {
 
+  /** Creates the configuration; Spring instantiates it when the {@code http} profile is active. */
+  public HttpConfig() {}
+
   /**
    * Registers the API-key filter on {@code /mcp}, but only when {@code mcp.api-key} is configured
    * to a non-blank value. When unset the registration is disabled, leaving the endpoint open.

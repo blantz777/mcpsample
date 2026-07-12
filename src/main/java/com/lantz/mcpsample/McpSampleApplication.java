@@ -20,6 +20,13 @@ public final class McpSampleApplication {
 
   private McpSampleApplication() {}
 
+  /**
+   * Boots the Spring context. The active profile (default {@code stdio}, or {@code http} via {@code
+   * --spring.profiles.active=http}) determines which transport config class registers the MCP
+   * server.
+   *
+   * @param args command-line arguments, forwarded to {@link SpringApplication#run}
+   */
   public static void main(final String[] args) {
     SpringApplication.run(McpSampleApplication.class, args);
   }

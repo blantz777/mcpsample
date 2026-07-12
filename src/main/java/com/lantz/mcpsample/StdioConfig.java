@@ -19,6 +19,18 @@ import org.springframework.context.annotation.Profile;
 @Profile("stdio")
 public class StdioConfig {
 
+  /** Creates the configuration; Spring instantiates it when the {@code stdio} profile is active. */
+  public StdioConfig() {}
+
+  /**
+   * Registers the {@link StdioMcpServer} bean that drives the stdio transport.
+   *
+   * <p>{@code StdioMcpServer} is a {@code CommandLineRunner} that blocks on stdin, reading JSON-RPC
+   * requests and writing responses to stdout, until the client closes the connection.
+   *
+   * @param tools the tool provider supplying this server's tool definitions
+   * @return a new {@link StdioMcpServer} wired to {@code tools}
+   */
   @Bean
   public StdioMcpServer stdioMcpServer(final McpToolProvider tools) {
     return new StdioMcpServer(tools);
