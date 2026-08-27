@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "config:src/main/resources/application-http.properties",
+      "type": "config",
+      "name": "application-http.properties",
+      "filePath": "src/main/resources/application-http.properties",
+      "summary": "Spring profile-specific config activated for the http transport: sets the Tomcat port to 8080 for the MCP JSON-RPC endpoint and documents (commented-out) optional API-key header auth for POST /mcp.",
+      "tags": ["configuration", "http-transport", "mcp", "spring-profile"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src/main/resources/application-stdio.properties",
+      "type": "config",
+      "name": "application-stdio.properties",
+      "filePath": "src/main/resources/application-stdio.properties",
+      "summary": "Spring profile-specific config activated for the stdio transport; disables the embedded web server (spring.main.web-application-type=none) so the app communicates purely over stdin/stdout.",
+      "tags": ["configuration", "stdio-transport", "mcp", "spring-profile"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src/main/resources/application.properties",
+      "type": "config",
+      "name": "application.properties",
+      "filePath": "src/main/resources/application.properties",
+      "summary": "Base Spring Boot configuration for mcpsample: suppresses the startup banner, quiets logging, selects stdio as the default MCP transport profile, and sets tool-level defaults (weather unit system, hello_world tool toggle).",
+      "tags": ["configuration", "spring-boot", "default-profile", "tool-settings"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src/main/resources/logback-spring.xml",
+      "type": "config",
+      "name": "logback-spring.xml",
+      "filePath": "src/main/resources/logback-spring.xml",
+      "summary": "Logback configuration that routes all application logging exclusively to stderr, keeping stdout clean for JSON-RPC messages read by the stdio MCP transport.",
+      "tags": ["configuration", "logging", "stdio-transport", "infrastructure"],
+      "complexity": "simple",
+      "languageNotes": "Critical workaround: Spring Boot's default console appender writes to stdout, which would corrupt the JSON-RPC stream the stdio transport reads; redirecting to System.err avoids JsonParseException in the client's stdio reader."
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:src/main/resources/application-http.properties",
+      "target": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/application-stdio.properties",
+      "target": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/application.properties",
+      "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/application.properties",
+      "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/main/resources/application.properties",
+      "target": "config:src/main/resources/application-http.properties",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:src/main/resources/application.properties",
+      "target": "config:src/main/resources/application-stdio.properties",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:src/main/resources/logback-spring.xml",
+      "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

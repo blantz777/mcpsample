@@ -1,0 +1,64 @@
+[
+  {
+    "id": "layer:entry-point",
+    "name": "Entry Point",
+    "description": "The Spring Boot application bootstrap that starts the process and hands control to whichever transport configuration is active for the selected profile.",
+    "nodeIds": [
+      "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java"
+    ]
+  },
+  {
+    "id": "layer:transport",
+    "name": "Transport Layer",
+    "description": "Profile-scoped wiring for the two MCP transports mcpsample supports — stdio (StdioConfig) and HTTP (HttpConfig plus its optional API-key servlet filter) — that connect the Spring context to the underlying mcpserver library's protocol handling.",
+    "nodeIds": [
+      "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java"
+    ]
+  },
+  {
+    "id": "layer:tool",
+    "name": "Tool Layer",
+    "description": "The actual MCP tool logic exposed to clients: ToolProvider defines the hello_world and get_weather_forecast tool contracts, and Utils implements the geocoding/HTTP-fetch/markdown-formatting pipeline that backs the weather tool.",
+    "nodeIds": [
+      "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "file:src/main/java/com/lantz/mcpsample/Utils.java"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Runtime Configuration",
+    "description": "Spring Boot property files and logging configuration that select the active transport profile, set tool defaults, and route all logging to stderr so stdout stays clean for the stdio JSON-RPC stream.",
+    "nodeIds": [
+      "config:src/main/resources/application.properties",
+      "config:src/main/resources/application-http.properties",
+      "config:src/main/resources/application-stdio.properties",
+      "config:src/main/resources/logback-spring.xml"
+    ]
+  },
+  {
+    "id": "layer:build-tooling",
+    "name": "Build & Tooling",
+    "description": "Gradle build definition, wrapper scripts/binaries, PMD static-analysis ruleset, and the Understand-Anything ignore file that support building, linting, and analyzing the project rather than running it.",
+    "nodeIds": [
+      "config:build.gradle",
+      "config:settings.gradle",
+      "config:pmd-ruleset.xml",
+      "file:gradlew",
+      "file:gradlew.bat",
+      "file:gradle/wrapper/gradle-wrapper.jar",
+      "config:gradle/wrapper/gradle-wrapper.properties",
+      "file:.ua/.understandignore"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Project-facing documentation: README.md for end users building and running the server, and CLAUDE.md for Claude Code's own reference on the transport/logging/tool-registration design.",
+    "nodeIds": [
+      "document:README.md",
+      "document:CLAUDE.md"
+    ]
+  }
+]

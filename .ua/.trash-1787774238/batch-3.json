@@ -1,0 +1,340 @@
+{
+  "nodes": [
+    {
+      "id": "file:.ua/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".ua/.understandignore",
+      "summary": "Ignore-pattern file for the Understand-Anything analysis tool, listing commented-out glob suggestions (gitignore-style) for excluding files/directories such as .gradle and generated test snapshots from graph analysis.",
+      "tags": ["configuration", "tooling", "ignore-list"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradle/wrapper/gradle-wrapper.jar",
+      "type": "file",
+      "name": "gradle-wrapper.jar",
+      "filePath": "gradle/wrapper/gradle-wrapper.jar",
+      "summary": "Binary Gradle Wrapper bootstrap JAR that downloads and launches the pinned Gradle distribution; not source code, included for reproducible builds via ./gradlew.",
+      "tags": ["build-system", "binary", "gradle", "wrapper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:gradle/wrapper/gradle-wrapper.properties",
+      "type": "config",
+      "name": "gradle-wrapper.properties",
+      "filePath": "gradle/wrapper/gradle-wrapper.properties",
+      "summary": "Pins the project's Gradle distribution to version 9.2.1 and configures wrapper download/validation behavior (base paths, timeout, URL validation).",
+      "tags": ["configuration", "build-system", "gradle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "filePath": "gradlew",
+      "summary": "POSIX shell launcher script for the Gradle Wrapper; resolves JAVA_HOME/classpath and delegates to gradle-wrapper.jar so the project builds without a locally installed Gradle.",
+      "tags": ["build-system", "shell-script", "gradle", "entry-point"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "type": "file",
+      "name": "ApiKeyAuthFilter.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "summary": "Servlet filter that guards the HTTP MCP endpoint by requiring a matching API-key header on every request, returning 401 Unauthorized on mismatch; registered conditionally by HttpConfig only when an API key is configured.",
+      "tags": ["middleware", "security", "api-handler", "servlet-filter"],
+      "complexity": "moderate",
+      "languageNotes": "Extends Spring's OncePerRequestFilter to guarantee single execution per request."
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:ApiKeyAuthFilter",
+      "type": "class",
+      "name": "ApiKeyAuthFilter",
+      "filePath": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "lineRange": [24, 65],
+      "summary": "OncePerRequestFilter implementation that compares a request header against a configured API key, forwarding valid requests down the filter chain and rejecting others with a JSON 401 response.",
+      "tags": ["security", "middleware", "servlet-filter"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:doFilterInternal",
+      "type": "function",
+      "name": "doFilterInternal",
+      "filePath": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "lineRange": [43, 64],
+      "summary": "Checks the configured header against the expected API key on each request, continuing the filter chain on a match or writing a 401 JSON error response and logging a warning otherwise.",
+      "tags": ["security", "validation", "middleware"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "type": "file",
+      "name": "HttpConfig.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "summary": "Spring @Configuration active under the http profile; conditionally registers ApiKeyAuthFilter on the /mcp endpoint when mcp.api-key is set, leaving the endpoint open by default since McpController is auto-configured elsewhere.",
+      "tags": ["configuration", "middleware", "api-handler", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/HttpConfig.java:HttpConfig",
+      "type": "class",
+      "name": "HttpConfig",
+      "filePath": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "lineRange": [26, 52],
+      "summary": "Profile-scoped Spring configuration class that wires up the optional API-key filter registration for the HTTP MCP transport.",
+      "tags": ["configuration", "spring-bean", "middleware"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/HttpConfig.java:mcpApiKeyFilter",
+      "type": "function",
+      "name": "mcpApiKeyFilter",
+      "filePath": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "lineRange": [41, 51],
+      "summary": "Bean factory method that builds a FilterRegistrationBean wrapping a new ApiKeyAuthFilter, enabling it only when a non-blank API key is configured via application properties.",
+      "tags": ["factory", "security", "spring-bean"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "type": "file",
+      "name": "McpSampleApplication.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "summary": "Spring Boot application entry point that boots the context; the active profile (stdio or http) determines which transport configuration class registers the MCP server.",
+      "tags": ["entry-point", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:McpSampleApplication",
+      "type": "class",
+      "name": "McpSampleApplication",
+      "filePath": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "lineRange": [18, 33],
+      "summary": "Final, non-instantiable @SpringBootApplication class exposing only the static main method used to launch the mcpsample server.",
+      "tags": ["entry-point", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "lineRange": [30, 32],
+      "summary": "Application entry-point method that delegates to SpringApplication.run to boot the Spring context under the active profile.",
+      "tags": ["entry-point", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "type": "file",
+      "name": "StdioConfig.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "summary": "Spring @Configuration active under the stdio profile; explicitly registers the StdioMcpServer bean since it is not auto-configured when spring-webmvc is present on the classpath.",
+      "tags": ["configuration", "entry-point", "spring-bean"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/StdioConfig.java:StdioConfig",
+      "type": "class",
+      "name": "StdioConfig",
+      "filePath": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "lineRange": [18, 38],
+      "summary": "Profile-scoped Spring configuration class that wires the stdio MCP transport by producing a StdioMcpServer bean wrapped around the injected McpToolProvider.",
+      "tags": ["configuration", "spring-bean"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/StdioConfig.java:stdioMcpServer",
+      "type": "function",
+      "name": "stdioMcpServer",
+      "filePath": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "lineRange": [34, 37],
+      "summary": "Bean factory method that constructs a StdioMcpServer wired to the injected McpToolProvider (implemented by ToolProvider), driving the stdin/stdout JSON-RPC transport.",
+      "tags": ["factory", "spring-bean", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "type": "file",
+      "name": "ToolProvider.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "summary": "Spring component implementing McpToolProvider, defining the get_weather_forecast and (optionally) hello_world tool definitions served by both the stdio and http transports.",
+      "tags": ["service", "api-handler", "tool-provider"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider",
+      "type": "class",
+      "name": "ToolProvider",
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "lineRange": [18, 118],
+      "summary": "McpToolProvider implementation that assembles the server's tool list, building the weather tool and a conditionally-enabled hello_world tool with their prompt-matching predicates and handlers.",
+      "tags": ["service", "tool-provider", "api-handler"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:toolDefinitions",
+      "type": "function",
+      "name": "toolDefinitions",
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "lineRange": [42, 48],
+      "summary": "Assembles and returns the list of ToolDefinition objects the server exposes, always including the weather tool and conditionally including hello_world based on configuration.",
+      "tags": ["factory", "tool-provider"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:helloWorldTool",
+      "type": "function",
+      "name": "helloWorldTool",
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "lineRange": [53, 79],
+      "summary": "Builds the hello_world ToolDefinition, including its prompt-trigger predicate and a handler that greets the supplied (or default) name.",
+      "tags": ["factory", "tool-provider", "utility"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:weatherTool",
+      "type": "function",
+      "name": "weatherTool",
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "lineRange": [81, 117],
+      "summary": "Builds the get_weather_forecast ToolDefinition, including its prompt-trigger predicate and a handler that validates the location argument and delegates to Utils.fetchWeather for the report.",
+      "tags": ["factory", "tool-provider", "api-handler"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcpsample/Utils.java",
+      "type": "file",
+      "name": "Utils.java",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "summary": "Helper class implementing the weather-fetch pipeline: geocodes a location and current/forecast data via the Open-Meteo APIs, then formats the result into a human-readable markdown report.",
+      "tags": ["utility", "service", "http-client", "formatting"],
+      "complexity": "complex",
+      "languageNotes": "Uses java.net.http.HttpClient directly rather than a framework HTTP client, and builds markdown output with StringBuilder chains."
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils",
+      "type": "class",
+      "name": "Utils",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [11, 221],
+      "summary": "Encapsulates all weather-fetching and formatting logic used by ToolProvider: geocoding, HTTP fetch, and markdown report assembly for current conditions and a 3-day forecast.",
+      "tags": ["utility", "service", "http-client"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather",
+      "type": "function",
+      "name": "fetchWeather",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [46, 95],
+      "summary": "Top-level weather retrieval method: geocodes the given location via Open-Meteo's geocoding API, fetches current/forecast data for the resolved coordinates, and returns a formatted report.",
+      "tags": ["api-handler", "http-client", "orchestration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetch",
+      "type": "function",
+      "name": "fetch",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [97, 110],
+      "summary": "Low-level HTTP GET helper that issues a request via java.net.http.HttpClient, validates the 200 status, and parses the response body as a Jackson JsonNode.",
+      "tags": ["http-client", "utility"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:formatWeather",
+      "type": "function",
+      "name": "formatWeather",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [112, 122],
+      "summary": "Assembles the final markdown weather report by appending a header, current conditions, and forecast sections built by appendCurrent and appendForecast.",
+      "tags": ["formatting", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendCurrent",
+      "type": "function",
+      "name": "appendCurrent",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [124, 152],
+      "summary": "Appends a markdown 'Current Conditions' section (temperature, feels-like, description, humidity, wind, visibility) to the report builder, using unit-aware formatting.",
+      "tags": ["formatting", "utility"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendForecast",
+      "type": "function",
+      "name": "appendForecast",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [154, 187],
+      "summary": "Appends a markdown 3-day forecast section (high/low temps, description, precipitation chance, sunrise/sunset) to the report builder by iterating the daily forecast arrays.",
+      "tags": ["formatting", "utility"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcpsample/Utils.java:wmoDescription",
+      "type": "function",
+      "name": "wmoDescription",
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "lineRange": [189, 215],
+      "summary": "Maps a WMO weather code integer to a human-readable description string (e.g. 'Clear sky', 'Light rain') for display in the report.",
+      "tags": ["utility", "formatting"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {"source": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java", "target": "class:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:ApiKeyAuthFilter", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:ApiKeyAuthFilter", "target": "function:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:doFilterInternal", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java", "target": "class:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:ApiKeyAuthFilter", "type": "exports", "direction": "forward", "weight": 0.8},
+
+    {"source": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java", "target": "class:src/main/java/com/lantz/mcpsample/HttpConfig.java:HttpConfig", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/HttpConfig.java:HttpConfig", "target": "function:src/main/java/com/lantz/mcpsample/HttpConfig.java:mcpApiKeyFilter", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java", "target": "class:src/main/java/com/lantz/mcpsample/HttpConfig.java:HttpConfig", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java", "target": "function:src/main/java/com/lantz/mcpsample/HttpConfig.java:mcpApiKeyFilter", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java", "target": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "function:src/main/java/com/lantz/mcpsample/HttpConfig.java:mcpApiKeyFilter", "target": "class:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java:ApiKeyAuthFilter", "type": "calls", "direction": "forward", "weight": 0.8},
+
+    {"source": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java", "target": "class:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:McpSampleApplication", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:McpSampleApplication", "target": "function:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java", "target": "class:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:McpSampleApplication", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java", "target": "function:src/main/java/com/lantz/mcpsample/McpSampleApplication.java:main", "type": "exports", "direction": "forward", "weight": 0.8},
+
+    {"source": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java", "target": "class:src/main/java/com/lantz/mcpsample/StdioConfig.java:StdioConfig", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/StdioConfig.java:StdioConfig", "target": "function:src/main/java/com/lantz/mcpsample/StdioConfig.java:stdioMcpServer", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java", "target": "class:src/main/java/com/lantz/mcpsample/StdioConfig.java:StdioConfig", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java", "target": "function:src/main/java/com/lantz/mcpsample/StdioConfig.java:stdioMcpServer", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java", "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java", "type": "depends_on", "direction": "forward", "weight": 0.6},
+
+    {"source": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java", "target": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:toolDefinitions", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:helloWorldTool", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:weatherTool", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java", "target": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:toolDefinitions", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:toolDefinitions", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:weatherTool", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:toolDefinitions", "target": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:helloWorldTool", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java", "target": "file:src/main/java/com/lantz/mcpsample/Utils.java", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "class:src/main/java/com/lantz/mcpsample/ToolProvider.java:ToolProvider", "target": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/ToolProvider.java:weatherTool", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather", "type": "calls", "direction": "forward", "weight": 0.8},
+
+    {"source": "file:src/main/java/com/lantz/mcpsample/Utils.java", "target": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetch", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:formatWeather", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendCurrent", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendForecast", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:wmoDescription", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/main/java/com/lantz/mcpsample/Utils.java", "target": "class:src/main/java/com/lantz/mcpsample/Utils.java:Utils", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/main/java/com/lantz/mcpsample/Utils.java", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetch", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:fetchWeather", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:formatWeather", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:formatWeather", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendCurrent", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:formatWeather", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendForecast", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendCurrent", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:wmoDescription", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/main/java/com/lantz/mcpsample/Utils.java:appendForecast", "target": "function:src/main/java/com/lantz/mcpsample/Utils.java:wmoDescription", "type": "calls", "direction": "forward", "weight": 0.8},
+
+    {"source": "file:gradlew", "target": "file:gradle/wrapper/gradle-wrapper.jar", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "config:gradle/wrapper/gradle-wrapper.properties", "target": "file:gradle/wrapper/gradle-wrapper.jar", "type": "configures", "direction": "forward", "weight": 0.6}
+  ]
+}

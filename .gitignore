@@ -4,3 +4,7 @@ build/
 
 # Ignore Gradle GUI config
 gradle-app.setting
+
+.ua/intermediate/
+.ua/diff-overlay.json
+

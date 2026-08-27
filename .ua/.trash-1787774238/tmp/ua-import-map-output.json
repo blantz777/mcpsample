@@ -1,0 +1,30 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 20,
+    "filesWithImports": 0,
+    "totalEdges": 0
+  },
+  "importMap": {
+    ".ua/.understandignore": [],
+    "CLAUDE.md": [],
+    "README.md": [],
+    "build.gradle": [],
+    "gradle/wrapper/gradle-wrapper.jar": [],
+    "gradle/wrapper/gradle-wrapper.properties": [],
+    "gradlew": [],
+    "gradlew.bat": [],
+    "pmd-ruleset.xml": [],
+    "settings.gradle": [],
+    "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": [],
+    "src/main/java/com/lantz/mcpsample/HttpConfig.java": [],
+    "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": [],
+    "src/main/java/com/lantz/mcpsample/StdioConfig.java": [],
+    "src/main/java/com/lantz/mcpsample/ToolProvider.java": [],
+    "src/main/java/com/lantz/mcpsample/Utils.java": [],
+    "src/main/resources/application-http.properties": [],
+    "src/main/resources/application-stdio.properties": [],
+    "src/main/resources/application.properties": [],
+    "src/main/resources/logback-spring.xml": []
+  }
+}

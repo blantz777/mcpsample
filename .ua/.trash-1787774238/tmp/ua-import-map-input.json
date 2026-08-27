@@ -1,0 +1,105 @@
+{
+  "projectRoot": "/Users/brian/git/mcpsample",
+  "files": [
+    {
+      "path": ".ua/.understandignore",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "build.gradle",
+      "language": "gradle",
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "language": "jar",
+      "fileCategory": "code"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "language": "properties",
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradlew",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "gradlew.bat",
+      "language": "batch",
+      "fileCategory": "script"
+    },
+    {
+      "path": "pmd-ruleset.xml",
+      "language": "xml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "settings.gradle",
+      "language": "gradle",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "language": "java",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main/resources/application-http.properties",
+      "language": "properties",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/application-stdio.properties",
+      "language": "properties",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/application.properties",
+      "language": "properties",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main/resources/logback-spring.xml",
+      "language": "xml",
+      "fileCategory": "config"
+    }
+  ]
+}

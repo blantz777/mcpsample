@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 20,
+  "totalBatches": 3,
+  "exportsByPath": {
+    ".ua/.understandignore": [],
+    "gradle/wrapper/gradle-wrapper.jar": [],
+    "gradlew": [],
+    "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": [
+      "ApiKeyAuthFilter",
+      "ApiKeyAuthFilter"
+    ],
+    "src/main/java/com/lantz/mcpsample/HttpConfig.java": [
+      "HttpConfig",
+      "mcpApiKeyFilter",
+      "HttpConfig"
+    ],
+    "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": [
+      "main",
+      "McpSampleApplication"
+    ],
+    "src/main/java/com/lantz/mcpsample/StdioConfig.java": [
+      "StdioConfig",
+      "stdioMcpServer",
+      "StdioConfig"
+    ],
+    "src/main/java/com/lantz/mcpsample/ToolProvider.java": [
+      "ToolProvider",
+      "mcpServerName",
+      "mcpServerVersion",
+      "toolDefinitions",
+      "ToolProvider"
+    ],
+    "src/main/java/com/lantz/mcpsample/Utils.java": [
+      "fetchWeather",
+      "Utils"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "language": "markdown",
+          "sizeLines": 230,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 337,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "build.gradle",
+          "language": "gradle",
+          "sizeLines": 58,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradlew.bat",
+          "language": "batch",
+          "sizeLines": 93,
+          "fileCategory": "script"
+        },
+        {
+          "path": "pmd-ruleset.xml",
+          "language": "xml",
+          "sizeLines": 68,
+          "fileCategory": "config"
+        },
+        {
+          "path": "settings.gradle",
+          "language": "gradle",
+          "sizeLines": 1,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "CLAUDE.md": [],
+        "README.md": [],
+        "build.gradle": [],
+        "gradlew.bat": [],
+        "pmd-ruleset.xml": [],
+        "settings.gradle": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "src/main/resources/application-http.properties",
+          "language": "properties",
+          "sizeLines": 7,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/main/resources/application-stdio.properties",
+          "language": "properties",
+          "sizeLines": 2,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/main/resources/application.properties",
+          "language": "properties",
+          "sizeLines": 20,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/main/resources/logback-spring.xml",
+          "language": "xml",
+          "sizeLines": 20,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "src/main/resources/application-http.properties": [],
+        "src/main/resources/application-stdio.properties": [],
+        "src/main/resources/application.properties": [],
+        "src/main/resources/logback-spring.xml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": ".ua/.understandignore",
+          "language": "unknown",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.jar",
+          "language": "jar",
+          "sizeLines": 162,
+          "fileCategory": "code"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.properties",
+          "language": "properties",
+          "sizeLines": 7,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradlew",
+          "language": "unknown",
+          "sizeLines": 248,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+          "language": "java",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+          "language": "java",
+          "sizeLines": 52,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+          "language": "java",
+          "sizeLines": 33,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+          "language": "java",
+          "sizeLines": 38,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+          "language": "java",
+          "sizeLines": 118,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main/java/com/lantz/mcpsample/Utils.java",
+          "language": "java",
+          "sizeLines": 221,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".ua/.understandignore": [],
+        "gradle/wrapper/gradle-wrapper.jar": [],
+        "gradle/wrapper/gradle-wrapper.properties": [],
+        "gradlew": [],
+        "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": [],
+        "src/main/java/com/lantz/mcpsample/HttpConfig.java": [],
+        "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": [],
+        "src/main/java/com/lantz/mcpsample/StdioConfig.java": [],
+        "src/main/java/com/lantz/mcpsample/ToolProvider.java": [],
+        "src/main/java/com/lantz/mcpsample/Utils.java": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

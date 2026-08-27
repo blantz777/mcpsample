@@ -4,8 +4,8 @@ Reference implementation of an MCP server built on `com.lantz:mcpserver`.
 Supports two transports selected by Spring Boot profile: **stdio** (default) and **http**.
 
 Exposes two tools:
-- **`hello_world`** — simplest possible tool; takes a `name`, returns `"Hello <name>!"`. Disabled by default (`tools.hello-world.enabled=false`).
-- **`get_weather_forecast`** — current conditions + 3-day forecast via [wttr.in](https://wttr.in).
+- **`hello_world`** — simplest possible tool; takes an optional `name` (defaults to `"Stranger"`), returns `"Hello <name>!"`. Disabled by default (`tools.hello-world.enabled=false`).
+- **`get_weather_forecast`** — current conditions + 3-day forecast via [Open-Meteo](https://open-meteo.com).
 
 ## Build
 
@@ -59,8 +59,12 @@ java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http
 src/main/java/com/lantz/mcpsample/
 ├── McpSampleApplication.java    @SpringBootApplication — standard boilerplate only
 ├── ToolProvider.java            @Component implementing McpToolProvider (both profiles)
+├── Utils.java                   Open-Meteo geocoding/forecast fetch + markdown formatting
 ├── StdioConfig.java             @Profile("stdio") — registers StdioMcpServer bean
-└── HttpConfig.java              @Profile("http")  — McpController auto-configured
+├── HttpConfig.java              @Profile("http")  — McpController auto-configured; registers
+│                                 ApiKeyAuthFilter when mcp.api-key is set
+└── ApiKeyAuthFilter.java        Servlet filter — rejects /mcp requests missing/mismatching
+                                  the configured API-key header (401 Unauthorized)
 
 src/main/resources/
 ├── application.properties         banner off, logging, default profile = stdio
@@ -80,6 +84,15 @@ is always present. This means `McpAutoConfiguration` always registers `McpContro
   `CommandLineRunner`, which blocks on stdin until the MCP client closes the connection.
 - **http profile** — web server starts normally. `McpController` is auto-configured at
   `POST /mcp`. No explicit bean registration needed in `HttpConfig`.
+
+## HTTP API-key auth (optional)
+
+`/mcp` is open by default under the http profile. Setting `mcp.api-key` to a non-blank
+value makes `HttpConfig` register `ApiKeyAuthFilter` on `/mcp`, requiring every request to
+carry a matching header (default `X-API-Key`, overridable via `mcp.api-key-header`).
+Requests missing or mismatching the header get `401 Unauthorized`. Demonstrates connecting
+an authenticated client — e.g. `com.lantz:mcpclient`'s `ExternalMcpRegistry` with
+`mcp.http.servers[N].headers[M]=X-API-Key: <key>`.
 
 ## Why logging must go to stderr
 
@@ -165,7 +178,7 @@ curl -s -X POST http://localhost:8080/mcp \
 
 | Dependency | Role |
 |---|---|
-| `com.lantz:mcpserver:1.5.0` | MCP protocol, both transports, auto-configuration |
+| `com.lantz:mcpserver:1.6.0` | MCP protocol, both transports, auto-configuration |
 | `spring-boot-starter-web` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider
@@ -190,16 +203,22 @@ public class ToolProvider implements McpToolProvider {
         return tools;
     }
 
+    private static final String DEFAULT_GREETEE = "Stranger";
+
     private ToolDefinition helloWorldTool() {
         return ToolDefinition.of(
             "hello_world",
-            "Use this tool when the user wants to say hello or greet someone by name.",
-            List.of(new ToolParameter("name", "The name to greet.")),
-            prompt -> prompt.toLowerCase().contains("hello")
-                || prompt.toLowerCase().contains("greet")
-                || prompt.toLowerCase().contains("hello_world"),
+            "Use this tool when the user wants to say hello or greet someone by name. "
+                + "The name is optional — if omitted, greets \"" + DEFAULT_GREETEE + "\".",
+            List.of(new ToolParameter(
+                "name",
+                "The name to greet. Optional — defaults to \"" + DEFAULT_GREETEE + "\" if omitted.",
+                true)),
+            prompt -> prompt.toLowerCase(Locale.ROOT).contains("hello")
+                || prompt.toLowerCase(Locale.ROOT).contains("greet")
+                || prompt.toLowerCase(Locale.ROOT).contains("hello_world"),
             (args, memoryKey) -> {
-                final String name = args.path("name").asText();
+                final String name = args.path("name").asText(DEFAULT_GREETEE).strip();
                 final JsonNodeFactory f = JsonNodeFactory.instance;
                 return f.arrayNode().add(f.objectNode().put("type", "text").put("text", "Hello " + name + "!"));
             });
@@ -212,11 +231,12 @@ public class ToolProvider implements McpToolProvider {
             "Use this tool whenever the user asks about the weather...",
             List.of(new ToolParameter("location", "City name or landmark.")),
             prompt -> prompt.toLowerCase().contains("weather") || ...,
-            (args, key) -> fetchWeather(args),
+            (args, key) -> utils.fetchWeather(location),
             true   // needsNarration — structured markdown report; router narrates via LLM
         );
     }
-    // fetchWeather() calls https://wttr.in/{location}?format=j1
+    // Utils.fetchWeather() geocodes via geocoding-api.open-meteo.com, then fetches
+    // current conditions + 3-day forecast via api.open-meteo.com (no API key needed)
 }
 ```
 

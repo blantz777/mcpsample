@@ -1,0 +1,712 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "33a1a2a191f450da67bb97ed1fc5edc79649c21b",
+  "generatedAt": "2026-08-26T19:57:05.538Z",
+  "files": {
+    ".ua/.understandignore": {
+      "filePath": ".ua/.understandignore",
+      "contentHash": "d1ebab60f27475800690eb7e1691261c72d10d5d1c3c39ec447097c69f2a1565",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "c28eec6592975bfc6fbe2c78c5f66622ec2bcaac8510cb975ad91add0733a20c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 231,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "fece57ccc430a26ac4813e8e306b7dc3b9755596c60589aaee6f8519ac0a7010",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 338,
+      "hasStructuralAnalysis": true
+    },
+    "build.gradle": {
+      "filePath": "build.gradle",
+      "contentHash": "7fade8b4ded9b62614b508eb6da87df9e32e5c4ecfb002b2f7b6b429b781f5a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "filePath": "gradle/wrapper/gradle-wrapper.jar",
+      "contentHash": "23397ebec7143ce2ef8966e5fd817afc0f7e465d4ff9c9686608d2f72e19427c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 163,
+      "hasStructuralAnalysis": false
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "filePath": "gradle/wrapper/gradle-wrapper.properties",
+      "contentHash": "9efd7948359a68d9c80aa8d5df1717af1415c440b59d493040d3cfbd13885383",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew": {
+      "filePath": "gradlew",
+      "contentHash": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 249,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew.bat": {
+      "filePath": "gradlew.bat",
+      "contentHash": "9ca26d733ada3a45f27b2151288f54e75c9f95b287d1f82ef942ec5cc2d4f006",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": false
+    },
+    "pmd-ruleset.xml": {
+      "filePath": "pmd-ruleset.xml",
+      "contentHash": "e6d210bc28adbe3b4da102bafa07f1631af45cd896f2c01e62f5de05c2909210",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    "settings.gradle": {
+      "filePath": "settings.gradle",
+      "contentHash": "ca82c18f13aa0e61e157de1eeeac524d3d66550cb2ed3fb8c610bc809563de3e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+      "contentHash": "5cc38aec51cb10071764ce9fcacd171e55de3c066876ef4f5da4ef56ac8f2005",
+      "functions": [
+        {
+          "name": "ApiKeyAuthFilter",
+          "params": [
+            "apiKey",
+            "headerName"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "doFilterInternal",
+          "params": [
+            "request",
+            "response",
+            "filterChain"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiKeyAuthFilter",
+          "methods": [
+            "ApiKeyAuthFilter",
+            "doFilterInternal"
+          ],
+          "properties": [
+            "log",
+            "apiKey",
+            "headerName"
+          ],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.servlet.FilterChain",
+          "specifiers": [
+            "FilterChain"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.ServletException",
+          "specifiers": [
+            "ServletException"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http.HttpServletRequest",
+          "specifiers": [
+            "HttpServletRequest"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http.HttpServletResponse",
+          "specifiers": [
+            "HttpServletResponse"
+          ]
+        },
+        {
+          "source": "java.io.IOException",
+          "specifiers": [
+            "IOException"
+          ]
+        },
+        {
+          "source": "org.slf4j.Logger",
+          "specifiers": [
+            "Logger"
+          ]
+        },
+        {
+          "source": "org.slf4j.LoggerFactory",
+          "specifiers": [
+            "LoggerFactory"
+          ]
+        },
+        {
+          "source": "org.springframework.web.filter.OncePerRequestFilter",
+          "specifiers": [
+            "OncePerRequestFilter"
+          ]
+        }
+      ],
+      "exports": [
+        "ApiKeyAuthFilter",
+        "ApiKeyAuthFilter"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/mcpsample/HttpConfig.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/HttpConfig.java",
+      "contentHash": "5ba20429e7d689ec4ab766c8073ace91d54865da376de39d02514927b29e6aba",
+      "functions": [
+        {
+          "name": "HttpConfig",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "mcpApiKeyFilter",
+          "params": [
+            "apiKey",
+            "headerName"
+          ],
+          "returnType": "FilterRegistrationBean<ApiKeyAuthFilter>",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "HttpConfig",
+          "methods": [
+            "HttpConfig",
+            "mcpApiKeyFilter"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.web.servlet.FilterRegistrationBean",
+          "specifiers": [
+            "FilterRegistrationBean"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Bean",
+          "specifiers": [
+            "Bean"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Configuration",
+          "specifiers": [
+            "Configuration"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        }
+      ],
+      "exports": [
+        "HttpConfig",
+        "mcpApiKeyFilter",
+        "HttpConfig"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+      "contentHash": "2f991d4d5d5bb025f8a806f384af77bcd5e42bfb0e041c8c6cc528080a8736b0",
+      "functions": [
+        {
+          "name": "McpSampleApplication",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "main",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "McpSampleApplication",
+          "methods": [
+            "McpSampleApplication",
+            "main"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.springframework.boot.SpringApplication",
+          "specifiers": [
+            "SpringApplication"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.autoconfigure.SpringBootApplication",
+          "specifiers": [
+            "SpringBootApplication"
+          ]
+        }
+      ],
+      "exports": [
+        "main",
+        "McpSampleApplication"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/mcpsample/StdioConfig.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/StdioConfig.java",
+      "contentHash": "d0e518a89511ca3c9395a83c31225d0c3fd5c78041d2aaa072049e227c3f1766",
+      "functions": [
+        {
+          "name": "StdioConfig",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "stdioMcpServer",
+          "params": [
+            "tools"
+          ],
+          "returnType": "StdioMcpServer",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "StdioConfig",
+          "methods": [
+            "StdioConfig",
+            "stdioMcpServer"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.lantz.mcpserver.config.McpToolProvider",
+          "specifiers": [
+            "McpToolProvider"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.service.StdioMcpServer",
+          "specifiers": [
+            "StdioMcpServer"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Bean",
+          "specifiers": [
+            "Bean"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Configuration",
+          "specifiers": [
+            "Configuration"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        }
+      ],
+      "exports": [
+        "StdioConfig",
+        "stdioMcpServer",
+        "StdioConfig"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/mcpsample/ToolProvider.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
+      "contentHash": "2e25854c51e88c534e7c6f1f5638e6399c3bdaf8aec811c4da667d9eefbdf5c6",
+      "functions": [
+        {
+          "name": "ToolProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mcpServerName",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "mcpServerVersion",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "toolDefinitions",
+          "params": [],
+          "returnType": "List<ToolDefinition>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "helloWorldTool",
+          "params": [],
+          "returnType": "ToolDefinition",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "weatherTool",
+          "params": [],
+          "returnType": "ToolDefinition",
+          "exported": false,
+          "lineCount": 37
+        }
+      ],
+      "classes": [
+        {
+          "name": "ToolProvider",
+          "methods": [
+            "ToolProvider",
+            "mcpServerName",
+            "mcpServerVersion",
+            "toolDefinitions",
+            "helloWorldTool",
+            "weatherTool"
+          ],
+          "properties": [
+            "utils",
+            "helloWorldEnabled",
+            "DEFAULT_GREETEE"
+          ],
+          "exported": true,
+          "lineCount": 101
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.node.JsonNodeFactory",
+          "specifiers": [
+            "JsonNodeFactory"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.config.McpToolProvider",
+          "specifiers": [
+            "McpToolProvider"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.pojo.ToolDefinition",
+          "specifiers": [
+            "ToolDefinition"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.pojo.ToolParameter",
+          "specifiers": [
+            "ToolParameter"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.Locale",
+          "specifiers": [
+            "Locale"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "ToolProvider",
+        "mcpServerName",
+        "mcpServerVersion",
+        "toolDefinitions",
+        "ToolProvider"
+      ],
+      "totalLines": 119,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/mcpsample/Utils.java": {
+      "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
+      "contentHash": "24b1f0d08f74ff6d2bdf498fef9b7e10cf3809ad47dfc8de0d17debb2f0360ca",
+      "functions": [
+        {
+          "name": "fetchWeather",
+          "params": [
+            "location"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "fetch",
+          "params": [
+            "url"
+          ],
+          "returnType": "JsonNode",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "formatWeather",
+          "params": [
+            "name",
+            "country",
+            "usUnits",
+            "data"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "appendCurrent",
+          "params": [
+            "builder",
+            "cur",
+            "usUnits"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "appendForecast",
+          "params": [
+            "builder",
+            "daily",
+            "usUnits"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "wmoDescription",
+          "params": [
+            "code"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "windDirection",
+          "params": [
+            "degrees"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "Utils",
+          "methods": [
+            "fetchWeather",
+            "fetch",
+            "formatWeather",
+            "appendCurrent",
+            "appendForecast",
+            "wmoDescription",
+            "windDirection"
+          ],
+          "properties": [
+            "HTTP",
+            "HTTP_OK",
+            "REPORT_CAPACITY",
+            "unitSystem",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 211
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "java.net.URI",
+          "specifiers": [
+            "URI"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpClient",
+          "specifiers": [
+            "HttpClient"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpRequest",
+          "specifiers": [
+            "HttpRequest"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpResponse",
+          "specifiers": [
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        }
+      ],
+      "exports": [
+        "fetchWeather",
+        "Utils"
+      ],
+      "totalLines": 222,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/resources/application-http.properties": {
+      "filePath": "src/main/resources/application-http.properties",
+      "contentHash": "2e77ed5442eaec8f189eaae137a7322f90db451ee4cc670771797160d58e5c25",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "src/main/resources/application-stdio.properties": {
+      "filePath": "src/main/resources/application-stdio.properties",
+      "contentHash": "c9a4a6792753da0b93a94cce22df3ebc2a66bea0bc581859a7e8c0849ff834c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "src/main/resources/application.properties": {
+      "filePath": "src/main/resources/application.properties",
+      "contentHash": "73a399fd79397f2faaaa59855640a6ebc2129bb10e61645eee69520501142ec2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "src/main/resources/logback-spring.xml": {
+      "filePath": "src/main/resources/logback-spring.xml",
+      "contentHash": "390fd5723703bf39dc1eca9bca9fb5ea6ba892407b804bf5c90aea0730a3a6de",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    }
+  }
+}

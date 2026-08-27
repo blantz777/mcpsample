@@ -1,0 +1,27 @@
+{
+  "projectRoot": "/Users/brian/git/mcpsample",
+  "batchFiles": [
+    {"path": ".ua/.understandignore", "language": "unknown", "sizeLines": 64, "fileCategory": "code"},
+    {"path": "gradle/wrapper/gradle-wrapper.jar", "language": "jar", "sizeLines": 162, "fileCategory": "code"},
+    {"path": "gradle/wrapper/gradle-wrapper.properties", "language": "properties", "sizeLines": 7, "fileCategory": "config"},
+    {"path": "gradlew", "language": "unknown", "sizeLines": 248, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java", "language": "java", "sizeLines": 65, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/HttpConfig.java", "language": "java", "sizeLines": 52, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java", "language": "java", "sizeLines": 33, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/StdioConfig.java", "language": "java", "sizeLines": 38, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/ToolProvider.java", "language": "java", "sizeLines": 118, "fileCategory": "code"},
+    {"path": "src/main/java/com/lantz/mcpsample/Utils.java", "language": "java", "sizeLines": 221, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    ".ua/.understandignore": [],
+    "gradle/wrapper/gradle-wrapper.jar": [],
+    "gradle/wrapper/gradle-wrapper.properties": [],
+    "gradlew": [],
+    "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": [],
+    "src/main/java/com/lantz/mcpsample/HttpConfig.java": [],
+    "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": [],
+    "src/main/java/com/lantz/mcpsample/StdioConfig.java": [],
+    "src/main/java/com/lantz/mcpsample/ToolProvider.java": [],
+    "src/main/java/com/lantz/mcpsample/Utils.java": []
+  }
+}

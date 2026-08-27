@@ -1,0 +1,205 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "build.gradle",
+    "gradlew.bat",
+    "pmd-ruleset.xml",
+    "settings.gradle"
+  ],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 230,
+      "nonEmptyLines": 183,
+      "sections": [
+        {
+          "heading": "mcpsample — MCP Server Reference Implementation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Build",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Run",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Add to Claude Code",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Source layout",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "Profile design",
+          "level": 2,
+          "line": 72
+        },
+        {
+          "heading": "Why logging must go to stderr",
+          "level": 2,
+          "line": 84
+        },
+        {
+          "heading": "How it works",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "Smoke tests",
+          "level": 2,
+          "line": 126
+        },
+        {
+          "heading": "Dependencies",
+          "level": 2,
+          "line": 164
+        },
+        {
+          "heading": "ToolProvider",
+          "level": 2,
+          "line": 171
+        },
+        {
+          "heading": "Adding more tools",
+          "level": 2,
+          "line": 226
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 337,
+      "nonEmptyLines": 252,
+      "sections": [
+        {
+          "heading": "mcpsample — MCP Server Reference Implementation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Quick start",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "1. Build",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "Stdio transport (default)",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Add to Claude Code",
+          "level": 3,
+          "line": 49
+        },
+        {
+          "heading": "Test from the command line",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "How it works",
+          "level": 3,
+          "line": 88
+        },
+        {
+          "heading": "HTTP transport",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "Start the server",
+          "level": 3,
+          "line": 103
+        },
+        {
+          "heading": "Add to Claude Code",
+          "level": 3,
+          "line": 115
+        },
+        {
+          "heading": "Test from the command line",
+          "level": 3,
+          "line": 131
+        },
+        {
+          "heading": "How it works",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "Tool: `hello_world`",
+          "level": 2,
+          "line": 165
+        },
+        {
+          "heading": "Tool: `get_weather_forecast`",
+          "level": 2,
+          "line": 215
+        },
+        {
+          "heading": "How to add more tools",
+          "level": 2,
+          "line": 264
+        },
+        {
+          "heading": "Architecture",
+          "level": 2,
+          "line": 301
+        },
+        {
+          "heading": "Dependencies",
+          "level": 2,
+          "line": 327
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    }
+  ]
+}

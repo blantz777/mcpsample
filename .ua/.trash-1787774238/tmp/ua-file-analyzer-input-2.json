@@ -1,0 +1,15 @@
+{
+  "projectRoot": "/Users/brian/git/mcpsample",
+  "batchFiles": [
+    {"path": "src/main/resources/application-http.properties", "language": "properties", "sizeLines": 7, "fileCategory": "config"},
+    {"path": "src/main/resources/application-stdio.properties", "language": "properties", "sizeLines": 2, "fileCategory": "config"},
+    {"path": "src/main/resources/application.properties", "language": "properties", "sizeLines": 20, "fileCategory": "config"},
+    {"path": "src/main/resources/logback-spring.xml", "language": "xml", "sizeLines": 20, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    "src/main/resources/application-http.properties": [],
+    "src/main/resources/application-stdio.properties": [],
+    "src/main/resources/application.properties": [],
+    "src/main/resources/logback-spring.xml": []
+  }
+}

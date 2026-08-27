@@ -5,12 +5,12 @@ server using the [`com.lantz:mcpserver`](../mcpserver) library.
 
 Provides two tools:
 
-- **`hello_world`** — the simplest possible tool: takes a name, returns `"Hello <name>!"`.
-  Demonstrates the minimal `ToolDefinition` structure with no external dependencies.
-  Result is returned verbatim (`needsNarration = false`).
+- **`hello_world`** — the simplest possible tool: takes an optional name (defaults to
+  `"Stranger"`), returns `"Hello <name>!"`. Demonstrates the minimal `ToolDefinition`
+  structure with no external dependencies. Result is returned verbatim (`needsNarration = false`).
   **Disabled by default** — enable with `tools.hello-world.enabled=true`.
 - **`get_weather_forecast`** — returns current conditions and a 3-day forecast for any
-  location using the free [wttr.in](https://wttr.in) API (no key required).
+  location using the free [Open-Meteo](https://open-meteo.com) API (no key required).
   Result is narrated by an LLM before being returned (`needsNarration = true`).
 
 Supports two transports selected by Spring Boot profile:
@@ -25,7 +25,7 @@ Supports two transports selected by Spring Boot profile:
 ## Requirements
 
 - Java 21+
-- Internet access (calls `wttr.in` for weather data)
+- Internet access (calls Open-Meteo's geocoding and forecast APIs for weather data)
 
 ---
 
@@ -112,6 +112,19 @@ To use a different port:
 java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http --server.port=9090
 ```
 
+### Optional API-key auth
+
+`/mcp` is open by default under the http profile. To require a header on every request,
+set `mcp.api-key` (and optionally `mcp.api-key-header`, default `X-API-Key`):
+
+```bash
+java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http \
+  --mcp.api-key=my-secret-key
+```
+
+Requests without a matching header get `401 Unauthorized`. Clients built on
+`com.lantz:mcpclient` authenticate via `mcp.http.servers[N].headers[M]=X-API-Key: <key>`.
+
 ### Add to Claude Code
 
 Edit `~/.claude/settings.json`:
@@ -183,27 +196,34 @@ java -jar mcpsample-1.0.0.jar --tools.hello-world.enabled=true
 
 | Parameter | Type | Description |
 |---|---|---|
-| `name` | string | The name to greet |
+| `name` | string | The name to greet. Optional — defaults to `"Stranger"` if omitted. |
 
-**Output** — `"Hello <name>!"`
+**Output** — `"Hello <name>!"` (or `"Hello Stranger!"` if no name was given)
 
 **Sample prompts once connected:**
 - *"Say hello to Alice"*
 - *"Greet Bob"*
+- *"Say hello"* (greets "Stranger")
 
 **Full tool definition:**
 
 ```java
+private static final String DEFAULT_GREETEE = "Stranger";
+
 private ToolDefinition helloWorldTool() {
     return ToolDefinition.of(
         "hello_world",
-        "Use this tool when the user wants to say hello or greet someone by name.",
-        List.of(new ToolParameter("name", "The name to greet.")),
-        prompt -> prompt.toLowerCase().contains("hello")
-            || prompt.toLowerCase().contains("greet")
-            || prompt.toLowerCase().contains("hello_world"),
+        "Use this tool when the user wants to say hello or greet someone by name. "
+            + "The name is optional — if omitted, greets \"" + DEFAULT_GREETEE + "\".",
+        List.of(new ToolParameter(
+            "name",
+            "The name to greet. Optional — defaults to \"" + DEFAULT_GREETEE + "\" if omitted.",
+            true)),
+        prompt -> prompt.toLowerCase(Locale.ROOT).contains("hello")
+            || prompt.toLowerCase(Locale.ROOT).contains("greet")
+            || prompt.toLowerCase(Locale.ROOT).contains("hello_world"),
         (args, memoryKey) -> {
-            final String name = args.path("name").asText();
+            final String name = args.path("name").asText(DEFAULT_GREETEE).strip();
             final JsonNodeFactory f = JsonNodeFactory.instance;
             return f.arrayNode().add(f.objectNode().put("type", "text").put("text", "Hello " + name + "!"));
         });  // needsNarration defaults to false — result is passed through verbatim
@@ -222,7 +242,7 @@ private ToolDefinition helloWorldTool() {
 
 **Output** — Markdown text block containing:
 - Current temperature, feels-like, description, humidity, wind speed/direction, visibility
-- 3-day forecast: high/low temps, sunrise/sunset, midday conditions and rain chance
+- 3-day forecast: high/low temps, description, precipitation chance, sunrise/sunset
 
 **Unit system** — controlled by `application.properties`:
 
@@ -234,23 +254,23 @@ weather.units=us
 
 **Sample output**
 ```
-# Weather for London
+# Weather for London, United Kingdom
 
 ## Current Conditions
-- **Temperature:** 14°C (57°F)
-- **Feels like:** 12°C
-- **Description:** Partly Cloudy
+- **Temperature:** 57°F
+- **Feels like:** 54°F
+- **Description:** Partly cloudy
 - **Humidity:** 72%
-- **Wind:** 18 km/h WSW
-- **Visibility:** 10 km
+- **Wind:** 11 mph from WSW
+- **Visibility:** 6 mi
 
 ## 3-Day Forecast
 
 **2026-06-05**
-- High: 16°C / Low: 10°C
-- Sunrise: 04:52 AM
-- Sunset: 09:10 PM
-- Midday: Partly Cloudy, 15°C, 12% rain chance
+- High: 61°F / Low: 50°F
+- Partly cloudy
+- Precip chance: 12%
+- Sunrise: 2026-06-05T04:52 / Sunset: 2026-06-05T21:10
 ...
 ```
 
@@ -309,8 +329,10 @@ com.lantz:mcpserver (library)
 
 mcpsample (this project)
 ├── ToolProvider          ← McpToolProvider implementation (shared by both profiles)
+├── Utils                 ← Open-Meteo geocoding/forecast fetch + markdown formatting
 ├── StdioConfig           ← @Profile("stdio") — registers StdioMcpServer bean
-├── HttpConfig            ← @Profile("http")  — HTTP transport via auto-configuration
+├── HttpConfig            ← @Profile("http")  — HTTP transport + optional API-key filter
+├── ApiKeyAuthFilter      ← servlet filter guarding /mcp when mcp.api-key is set
 └── McpSampleApplication  ← @SpringBootApplication entry point
 ```
 
@@ -328,7 +350,7 @@ Transport selection:
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-web'  // both transports
-implementation 'com.lantz:mcpserver:1.2.0'                          // MCP protocol + auto-config
+implementation 'com.lantz:mcpserver:1.6.0'                          // MCP protocol + auto-config
 ```
 
 The `com.lantz:mcpserver` library must be published to local Maven first:
