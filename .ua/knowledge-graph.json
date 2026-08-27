@@ -13,39 +13,11 @@
   "frameworks": [
    "Spring Boot"
   ],
-  "description": "A minimal reference implementation showing how to build an MCP (Model Context Protocol) server using the com.lantz:mcpserver library, exposing hello_world and get_weather_forecast tools over stdio or HTTP transport.",
-  "analyzedAt": "2026-08-26T15:52:00Z",
-  "gitCommitHash": "33a1a2a191f450da67bb97ed1fc5edc79649c21b"
+  "description": "A minimal reference implementation showing how to build an MCP (Model Context Protocol) server using the com.lantz:mcpserver library, exposing hello_world and get_weather_forecast tools over stdio or HTTP transport, with optional HTTP API-key auth.",
+  "analyzedAt": "2026-08-27T00:00:00Z",
+  "gitCommitHash": "fb95012165ac3a81d93a46431f2df354489f211a"
  },
  "nodes": [
-  {
-   "id": "document:CLAUDE.md",
-   "type": "document",
-   "name": "CLAUDE.md",
-   "filePath": "CLAUDE.md",
-   "summary": "Project instructions for Claude Code covering mcpsample's build/run commands, the stdio vs HTTP transport profile design, the stdio-logging-must-go-to-stderr requirement, and the shared ToolProvider tool-registration pattern.",
-   "tags": [
-    "documentation",
-    "architecture",
-    "development",
-    "reference"
-   ],
-   "complexity": "moderate"
-  },
-  {
-   "id": "document:README.md",
-   "type": "document",
-   "name": "README.md",
-   "filePath": "README.md",
-   "summary": "End-user reference documentation for the mcpsample MCP server, covering quick-start build/run instructions for both stdio and HTTP transports, the hello_world and get_weather_forecast tool definitions, and the project's architecture and dependencies.",
-   "tags": [
-    "documentation",
-    "entry-point",
-    "overview",
-    "getting-started"
-   ],
-   "complexity": "complex"
-  },
   {
    "id": "config:build.gradle",
    "type": "config",
@@ -609,72 +581,38 @@
     "formatting"
    ],
    "complexity": "moderate"
+  },
+  {
+   "id": "document:CLAUDE.md",
+   "type": "document",
+   "name": "CLAUDE.md",
+   "filePath": "CLAUDE.md",
+   "summary": "Developer-facing reference for the mcpsample MCP server: build/run instructions, dual-transport (stdio/http) profile design, the optional HTTP API-key auth flow (mcp.api-key / ApiKeyAuthFilter), the stderr-only logging requirement, and a full walkthrough of ToolProvider's hello_world (optional name, defaults to \"Stranger\") and Open-Meteo-backed get_weather_forecast tools.",
+   "tags": [
+    "documentation",
+    "mcp-server",
+    "architecture-guide",
+    "authentication"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Documents the two-phase Open-Meteo lookup (geocoding-api.open-meteo.com then api.open-meteo.com) performed by Utils.fetchWeather, and the conditional bean registration pattern HttpConfig uses to wire ApiKeyAuthFilter only when mcp.api-key is non-blank."
+  },
+  {
+   "id": "document:README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "README.md",
+   "summary": "User-facing quick-start guide covering both MCP transports (stdio subprocess and HTTP at POST /mcp, including the optional API-key auth header), per-tool documentation for hello_world (optional name parameter defaulting to \"Stranger\") and get_weather_forecast (Open-Meteo current conditions plus 3-day forecast, with a sample markdown output block matching Utils.java's actual format), a guide to adding new tools, and an architecture diagram of the mcpserver library versus mcpsample's own classes.",
+   "tags": [
+    "documentation",
+    "entry-point",
+    "getting-started",
+    "mcp-server"
+   ],
+   "complexity": "complex"
   }
  ],
  "edges": [
-  {
-   "source": "document:CLAUDE.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:CLAUDE.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:CLAUDE.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:CLAUDE.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:README.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:README.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:README.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:README.md",
-   "target": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:README.md",
-   "target": "document:CLAUDE.md",
-   "type": "related",
-   "direction": "forward",
-   "weight": 0.5
-  },
   {
    "source": "config:build.gradle",
    "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
@@ -751,20 +689,6 @@
    "type": "configures",
    "direction": "forward",
    "weight": 0.6
-  },
-  {
-   "source": "document:CLAUDE.md",
-   "target": "config:src/main/resources/application.properties",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
-  },
-  {
-   "source": "document:CLAUDE.md",
-   "target": "config:src/main/resources/logback-spring.xml",
-   "type": "documents",
-   "direction": "forward",
-   "weight": 0.5
   },
   {
    "source": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
@@ -1087,6 +1011,153 @@
    "type": "configures",
    "direction": "forward",
    "weight": 0.6
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/Utils.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "config:src/main/resources/application.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "config:src/main/resources/application-stdio.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "config:src/main/resources/application-http.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:CLAUDE.md",
+   "target": "config:src/main/resources/logback-spring.xml",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/Utils.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "config:src/main/resources/application.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "config:src/main/resources/application-stdio.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "config:src/main/resources/application-http.properties",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "config:src/main/resources/logback-spring.xml",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "document:CLAUDE.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
   }
  ],
  "layers": [
@@ -1101,7 +1172,7 @@
   {
    "id": "layer:transport",
    "name": "Transport Layer",
-   "description": "Profile-scoped wiring for the two MCP transports mcpsample supports \u2014 stdio (StdioConfig) and HTTP (HttpConfig plus its optional API-key servlet filter) \u2014 that connect the Spring context to the underlying mcpserver library's protocol handling.",
+   "description": "Profile-scoped wiring for the two MCP transports mcpsample supports, including the optional API-key auth filter that guards the HTTP endpoint.",
    "nodeIds": [
     "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
     "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
@@ -1111,7 +1182,7 @@
   {
    "id": "layer:tool",
    "name": "Tool Layer",
-   "description": "The actual MCP tool logic exposed to clients: ToolProvider defines the hello_world and get_weather_forecast tool contracts, and Utils implements the geocoding/HTTP-fetch/markdown-formatting pipeline that backs the weather tool.",
+   "description": "The MCP tool logic exposed to clients: the hello_world and Open-Meteo-backed get_weather_forecast tool definitions and their supporting fetch/formatting helpers.",
    "nodeIds": [
     "file:src/main/java/com/lantz/mcpsample/ToolProvider.java",
     "file:src/main/java/com/lantz/mcpsample/Utils.java"
@@ -1120,7 +1191,7 @@
   {
    "id": "layer:config",
    "name": "Runtime Configuration",
-   "description": "Spring Boot property files and logging configuration that select the active transport profile, set tool defaults, and route all logging to stderr so stdout stays clean for the stdio JSON-RPC stream.",
+   "description": "Spring Boot property files and logging configuration governing the default, stdio, and http profiles.",
    "nodeIds": [
     "config:src/main/resources/application.properties",
     "config:src/main/resources/application-http.properties",
@@ -1131,7 +1202,7 @@
   {
    "id": "layer:build-tooling",
    "name": "Build & Tooling",
-   "description": "Gradle build definition, wrapper scripts/binaries, PMD static-analysis ruleset, and the Understand-Anything ignore file that support building, linting, and analyzing the project rather than running it.",
+   "description": "Gradle build definition, wrapper scripts/binaries, PMD static-analysis ruleset, and analysis-tool ignore file.",
    "nodeIds": [
     "config:build.gradle",
     "config:settings.gradle",
@@ -1146,7 +1217,7 @@
   {
    "id": "layer:documentation",
    "name": "Documentation",
-   "description": "Project-facing documentation: README.md for end users building and running the server, and CLAUDE.md for Claude Code's own reference on the transport/logging/tool-registration design.",
+   "description": "Project-facing documentation covering both MCP transports, tool usage, and the dual-profile architecture.",
    "nodeIds": [
     "document:README.md",
     "document:CLAUDE.md"
@@ -1157,7 +1228,7 @@
   {
    "order": 1,
    "title": "Project Overview",
-   "description": "README.md introduces mcpsample as a minimal reference implementation of an MCP (Model Context Protocol) server built on the com.lantz:mcpserver library. It documents the two tools the server exposes \u2014 hello_world and get_weather_forecast \u2014 and the two transports (stdio and HTTP) selected via Spring Boot profile. Use this as the map for the rest of the tour: every code file you visit next implements a piece of what this document describes.",
+   "description": "README.md is the user-facing quick-start guide for mcpsample, a reference MCP server built on com.lantz:mcpserver. It walks through both transports (stdio subprocess and HTTP at POST /mcp, including the optional API-key auth header), documents the hello_world tool's optional name parameter (defaulting to \"Stranger\") and the Open-Meteo-backed get_weather_forecast tool with a sample markdown output block that matches Utils.java's actual formatting, and closes with an architecture diagram separating the mcpserver library from mcpsample's own classes. Every detail here is now accurate and current \u2014 this tour will confirm each claim as it visits the corresponding code.",
    "nodeIds": [
     "document:README.md"
    ]
@@ -1165,85 +1236,84 @@
   {
    "order": 2,
    "title": "Application Entry Point",
-   "description": "McpSampleApplication.java is the Spring Boot bootstrap \u2014 a small, final, non-instantiable @SpringBootApplication class whose only job is to call SpringApplication.run. It has the highest fan-in of any file in the project (five other files configure or document it), yet it contains almost no logic itself: the active Spring profile (stdio or http) determines which configuration class actually wires up the MCP transport. Everything downstream in this tour is discovered and activated through this one bootstrap.",
+   "description": "McpSampleApplication.java is the Spring Boot bootstrap \u2014 a final, non-instantiable @SpringBootApplication class whose only job is a static main() that calls SpringApplication.run(). It has no transport logic of its own; instead, whichever Spring profile is active (stdio or http) determines which configuration class registers the actual MCP server, a pattern you'll see unfold over the next several steps.",
    "nodeIds": [
     "file:src/main/java/com/lantz/mcpsample/McpSampleApplication.java"
    ],
-   "languageLesson": "Spring Boot's @SpringBootApplication annotation bundles component scanning, auto-configuration, and property support into one class \u2014 the actual behavior lives in profile-scoped @Configuration classes elsewhere, not in this file."
+   "languageLesson": "Making the application class final with no public constructor is a common Spring Boot idiom for @SpringBootApplication classes \u2014 PMD's UseUtilityClass rule would normally flag a class of only static members, and the project's pmd-ruleset.xml explicitly suppresses that rule for this pattern."
   },
   {
    "order": 3,
-   "title": "Stdio Transport",
-   "description": "When no profile is specified, the stdio profile is the default (set in application.properties). StdioConfig.java explicitly registers a StdioMcpServer bean because it isn't auto-configured while spring-webmvc is on the classpath, and application-stdio.properties disables the embedded web server entirely (spring.main.web-application-type=none) so the process communicates purely over stdin/stdout. This is the transport Claude Code uses when it spawns the server as a subprocess.",
+   "title": "Runtime Configuration & Profile Selection",
+   "description": "These three property files drive the profile-based transport switch introduced in Step 2. application.properties sets the default profile to stdio and defines tool-level defaults (the weather unit system and the hello_world enable/disable toggle); application-stdio.properties disables the embedded web server entirely (spring.main.web-application-type=none) so the process only speaks over stdin/stdout; application-http.properties sets the Tomcat port to 8080 and documents the optional API-key header for POST /mcp. That API-key option is a real, working feature \u2014 you'll see it implemented in Step 5 and it's now accurately described in both README.md and CLAUDE.md.",
    "nodeIds": [
-    "file:src/main/java/com/lantz/mcpsample/StdioConfig.java",
-    "config:src/main/resources/application-stdio.properties"
+    "config:src/main/resources/application.properties",
+    "config:src/main/resources/application-stdio.properties",
+    "config:src/main/resources/application-http.properties"
    ]
   },
   {
    "order": 4,
-   "title": "HTTP Transport & API-Key Security",
-   "description": "The http profile instead starts a Tomcat server on port 8080 (application-http.properties) and lets McpController auto-configure POST /mcp. HttpConfig.java layers optional protection on top: it conditionally registers ApiKeyAuthFilter \u2014 a servlet filter that rejects requests missing a matching API-key header with a 401 \u2014 but only when mcp.api-key is actually set, so the endpoint is open by default. Note that ApiKeyAuthFilter is newer functionality not yet described in README.md or CLAUDE.md; the code has moved ahead of the docs here.",
+   "title": "Stdio Transport Wiring",
+   "description": "StdioConfig is a @Profile(\"stdio\") configuration class that explicitly registers a StdioMcpServer bean, wired to the injected McpToolProvider (implemented by ToolProvider, covered next). This registration has to be explicit rather than automatic: because spring-webmvc is always on the classpath (both profiles share it), mcpserver's auto-configuration always wires up the HTTP McpController and never auto-registers the stdio server on its own.",
    "nodeIds": [
-    "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
-    "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java",
-    "config:src/main/resources/application-http.properties"
-   ],
-   "languageLesson": "ApiKeyAuthFilter extends Spring's OncePerRequestFilter, which guarantees the filter body runs exactly once per request even across internal forwards/includes \u2014 the safe base class for auth checks in a servlet filter chain."
+    "file:src/main/java/com/lantz/mcpsample/StdioConfig.java"
+   ]
   },
   {
    "order": 5,
-   "title": "Tool Definitions",
-   "description": "ToolProvider.java is where the two transports converge: it's a plain @Component (no @Profile annotation) implementing McpToolProvider, so both StdioConfig and HttpConfig end up serving the same tool list. toolDefinitions() always includes the weather tool and conditionally adds hello_world based on a property toggle \u2014 each tool bundles its name, description, parameters, a prompt-matching predicate, and a handler in one ToolDefinition object.",
+   "title": "HTTP Transport & API-Key Auth",
+   "description": "HttpConfig is the http-profile counterpart to StdioConfig from Step 4. It conditionally registers ApiKeyAuthFilter \u2014 a servlet filter guarding POST /mcp \u2014 only when the mcp.api-key property is non-blank; when it's unset, the endpoint stays open, matching McpController's default auto-configuration. This optional auth flow is genuinely implemented (not aspirational): ApiKeyAuthFilter extends OncePerRequestFilter, compares a configured header against the expected key on every request, and returns a 401 JSON error on mismatch \u2014 exactly as README.md and CLAUDE.md now describe it.",
    "nodeIds": [
-    "file:src/main/java/com/lantz/mcpsample/ToolProvider.java"
+    "file:src/main/java/com/lantz/mcpsample/HttpConfig.java",
+    "file:src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java"
    ],
-   "languageLesson": "The needsNarration flag on ToolDefinition controls whether the router passes the tool's raw result through an LLM before returning it to the user \u2014 false for hello_world's verbatim greeting, true for the weather tool's structured report."
+   "languageLesson": "HttpConfig builds the filter as a FilterRegistrationBean rather than a plain @Bean, which lets it control URL patterns and registration order explicitly \u2014 a common Spring Boot pattern when a filter should apply conditionally rather than globally."
   },
   {
    "order": 6,
-   "title": "Weather Fetch Implementation",
-   "description": "Utils.java holds the logic that weatherTool() (from Step 5) delegates to: fetchWeather() geocodes the requested location, fetches current and forecast data for the resolved coordinates, then formatWeather() assembles a markdown report via appendCurrent, appendForecast, and wmoDescription helpers. Worth noting: the actual implementation calls the Open-Meteo geocoding and forecast APIs directly via java.net.http.HttpClient \u2014 a divergence from README.md and CLAUDE.md, which both still describe the weather tool as using wttr.in. Trust this file over the docs for how weather data is actually sourced.",
+   "title": "Tool Contracts: ToolProvider",
+   "description": "ToolProvider is the @Component shared by both transports (no @Profile annotation needed) that implements McpToolProvider and assembles the server's tool list. It always includes get_weather_forecast and conditionally includes hello_world based on the tools.hello-world.enabled property from Step 3; hello_world's name argument is optional and defaults to \"Stranger\" when omitted, exactly as documented. Each tool bundles a prompt-matching predicate (deciding when the router should invoke it) with a handler closure that does the actual work \u2014 for weather, that handler delegates to Utils, covered next.",
    "nodeIds": [
-    "file:src/main/java/com/lantz/mcpsample/Utils.java"
+    "file:src/main/java/com/lantz/mcpsample/ToolProvider.java"
    ],
-   "languageLesson": "Using java.net.http.HttpClient directly (rather than a framework HTTP client like RestTemplate or WebClient) keeps this utility class dependency-free, but means status-code checking and JSON parsing are handled manually rather than by a client abstraction."
+   "languageLesson": "ToolDefinition.of() takes both a Predicate<String> for prompt matching and a BiFunction-style handler as lambdas, letting each tool's routing logic and execution logic live side by side as data rather than being scattered across if/else branches."
   },
   {
    "order": 7,
-   "title": "Shared Runtime Configuration",
-   "description": "application.properties is the base configuration loaded regardless of profile: it turns off the startup banner, quiets logging, selects stdio as the default transport, and sets tool-level defaults like the weather unit system and the hello_world toggle referenced back in Step 5. logback-spring.xml solves a subtler problem \u2014 it routes all logging exclusively to stderr, because Spring Boot's default console appender writes to stdout, which would otherwise corrupt the JSON-RPC stream that Step 3's stdio transport reads character-by-character from standard output.",
+   "title": "Weather Data Pipeline: Utils",
+   "description": "Utils implements the weather-fetch pipeline that ToolProvider's weatherTool() delegates to: it geocodes the given location and retrieves current/forecast data via the Open-Meteo APIs (a two-phase lookup \u2014 geocoding-api.open-meteo.com, then api.open-meteo.com), then assembles the result into the markdown report shown in README.md's sample output block. This is the tool layer's most complex file, using java.net.http.HttpClient directly rather than a framework HTTP client, and it's the correct source of truth \u2014 the older references to wttr.in have been fully replaced by Open-Meteo throughout both the code and the documentation.",
    "nodeIds": [
-    "config:src/main/resources/application.properties",
-    "config:src/main/resources/logback-spring.xml"
+    "file:src/main/java/com/lantz/mcpsample/Utils.java"
    ],
-   "languageLesson": "Logback's <target>System.err</target> on a console appender is a one-line fix, but it's critical here: any stray stdout write (even a library's own logging) would make the JSON-RPC parser throw a JsonParseException on the client side."
+   "languageLesson": "The formatting logic is broken into small single-purpose helpers (formatWeather, appendCurrent, appendForecast, wmoDescription) that each append to a shared StringBuilder \u2014 a common Java pattern for building multi-section text output without deeply nested string concatenation."
   },
   {
    "order": 8,
-   "title": "Build System & Quality Gates",
-   "description": "build.gradle wires the Spring Boot plugin, the com.lantz:mcpserver dependency that everything in this tour builds on, and three quality-gate plugins: Spotless (auto-formatting), PMD (static analysis), and OWASP dependency-check. pmd-ruleset.xml configures which PMD rule categories run and carves out targeted exceptions, such as suppressing the utility-class rule for @SpringBootApplication classes like McpSampleApplication from Step 2. Together these files define what \"passing the build\" means for this project beyond just compiling.",
+   "title": "Keeping JSON-RPC Clean: Logging",
+   "description": "logback-spring.xml routes all application logging exclusively to stderr, which matters most for the stdio transport wired up in Step 4: the MCP client reads the subprocess's stdout as a stream of JSON-RPC messages, and Spring Boot's default console appender writes to stdout by default. Without this override, a single log line beginning with a timestamp like \"2026-...\" would be misread as the start of a JSON value and throw a parse exception on the client side.",
    "nodeIds": [
-    "config:build.gradle",
-    "config:pmd-ruleset.xml"
+    "config:src/main/resources/logback-spring.xml"
    ],
-   "languageLesson": "build.gradle makes spotlessApply a dependency of compileJava, so formatting is auto-applied before every build rather than just checked \u2014 and orders pmdMain to run after tests so its output appears last in the build log."
+   "languageLesson": "Logback's <target>System.err</target> on the console appender is the whole fix \u2014 because this config is shared by both profiles, the http transport gets the same stderr-only behavior even though it doesn't strictly need it."
   },
   {
    "order": 9,
-   "title": "Reproducible Builds via Gradle Wrapper",
-   "description": "gradlew (POSIX shell) and gradlew.bat (Windows batch) are launcher scripts that resolve JAVA_HOME and delegate to gradle-wrapper.properties, which pins the exact Gradle distribution version. This means anyone cloning the repository builds with the identical Gradle version the project was written against, without needing Gradle installed locally \u2014 the same reproducibility goal that build.gradle's quality gates (Step 8) depend on being run consistently.",
+   "title": "Build & Quality Tooling",
+   "description": "build.gradle wires Spring Boot, Spotless (auto-formatting on every compile), PMD 7.3.0 static analysis, and the OWASP dependency-check plugin, plus the com.lantz:mcpserver library dependency that everything in this tour is built on. pmd-ruleset.xml configures which rule categories run and carves out targeted exceptions, such as the UseUtilityClass suppression for @SpringBootApplication classes seen in Step 2. gradlew and the pinned gradle-wrapper.properties guarantee any machine builds with the exact same Gradle version, and settings.gradle simply names the root project \"mcpsample\".",
    "nodeIds": [
+    "config:build.gradle",
+    "config:pmd-ruleset.xml",
     "file:gradlew",
-    "file:gradlew.bat",
-    "config:gradle/wrapper/gradle-wrapper.properties"
+    "config:gradle/wrapper/gradle-wrapper.properties",
+    "config:settings.gradle"
    ],
-   "languageLesson": "Gradle wrapper scripts are boilerplate generated by `gradle wrapper` and rarely hand-edited; the interesting logic is entirely in gradle-wrapper.properties' distributionUrl, which pins the version."
+   "languageLesson": "Gradle's wrapper pattern (gradlew + gradle-wrapper.properties + gradle-wrapper.jar) lets a project pin its exact build-tool version in version control, so contributors never need Gradle pre-installed or risk a version mismatch."
   },
   {
    "order": 10,
-   "title": "Claude Code Reference Documentation",
-   "description": "CLAUDE.md is the companion document to Step 1's README, but aimed at Claude Code itself rather than end users: it covers the same build/run commands and stdio-vs-http profile design, but adds operational detail like the stdio-logging-must-go-to-stderr requirement from Step 7 and the shared ToolProvider pattern from Step 5. As you now know from Steps 4 and 6, both this file and README.md are slightly behind the code \u2014 they don't yet mention ApiKeyAuthFilter's HTTP security or Utils.java's switch to the Open-Meteo APIs, a useful reminder that documentation drifts and the source is the final authority.",
+   "title": "Developer Reference: CLAUDE.md",
+   "description": "CLAUDE.md is the capstone developer reference, written for Claude Code's own use when working on this project. It ties together everything this tour has covered \u2014 build/run instructions, the dual-transport profile design from Steps 3-5, the optional HTTP API-key auth flow, the stderr-only logging requirement from Step 8, and a full walkthrough of ToolProvider's two tools \u2014 and, like README.md in Step 1, every detail is now accurate: the Open-Meteo two-phase lookup, the optional API-key header, and hello_world's optional name parameter are all documented exactly as implemented, with no remaining drift between docs and code.",
    "nodeIds": [
     "document:CLAUDE.md"
    ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "33a1a2a191f450da67bb97ed1fc5edc79649c21b",
-  "generatedAt": "2026-08-26T19:57:05.538Z",
+  "gitCommitHash": "fb95012165ac3a81d93a46431f2df354489f211a",
+  "generatedAt": "2026-08-27T14:01:28.044Z",
   "files": {
     ".ua/.understandignore": {
       "filePath": ".ua/.understandignore",
@@ -15,22 +15,22 @@
     },
     "CLAUDE.md": {
       "filePath": "CLAUDE.md",
-      "contentHash": "c28eec6592975bfc6fbe2c78c5f66622ec2bcaac8510cb975ad91add0733a20c",
+      "contentHash": "7b4fcab4064e2b07945d9caad1adb535b3e52a654fd47260c41d3421e5c2f1d7",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 231,
+      "totalLines": 251,
       "hasStructuralAnalysis": true
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "fece57ccc430a26ac4813e8e306b7dc3b9755596c60589aaee6f8519ac0a7010",
+      "contentHash": "7198688cc3307fb70bb881158cb0ff9dbb205e58f2fd314bac8de6137193dc34",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 338,
+      "totalLines": 360,
       "hasStructuralAnalysis": true
     },
     "build.gradle": {
