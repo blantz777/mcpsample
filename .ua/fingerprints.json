@@ -1,18 +1,8 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "fb95012165ac3a81d93a46431f2df354489f211a",
-  "generatedAt": "2026-08-27T14:01:28.044Z",
+  "gitCommitHash": "5f321cc676f9920ecfea815bcdab3ac1e59dad0d",
+  "generatedAt": "2026-10-28T16:54:43.049Z",
   "files": {
-    ".ua/.understandignore": {
-      "filePath": ".ua/.understandignore",
-      "contentHash": "d1ebab60f27475800690eb7e1691261c72d10d5d1c3c39ec447097c69f2a1565",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 65,
-      "hasStructuralAnalysis": false
-    },
     "CLAUDE.md": {
       "filePath": "CLAUDE.md",
       "contentHash": "7b4fcab4064e2b07945d9caad1adb535b3e52a654fd47260c41d3421e5c2f1d7",
@@ -401,13 +391,15 @@
     },
     "src/main/java/com/lantz/mcpsample/ToolProvider.java": {
       "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
-      "contentHash": "2e25854c51e88c534e7c6f1f5638e6399c3bdaf8aec811c4da667d9eefbdf5c6",
+      "contentHash": "ceb8446897170efee6ba91738ad892f3acfe065bdf69bc0b9ab179b4a78d1db8",
       "functions": [
         {
           "name": "ToolProvider",
-          "params": [],
+          "params": [
+            "unitSystem"
+          ],
           "exported": true,
-          "lineCount": 3
+          "lineCount": 5
         },
         {
           "name": "mcpServerName",
@@ -462,7 +454,7 @@
             "DEFAULT_GREETEE"
           ],
           "exported": true,
-          "lineCount": 101
+          "lineCount": 108
         }
       ],
       "imports": [
@@ -516,13 +508,21 @@
         "toolDefinitions",
         "ToolProvider"
       ],
-      "totalLines": 119,
+      "totalLines": 126,
       "hasStructuralAnalysis": true
     },
     "src/main/java/com/lantz/mcpsample/Utils.java": {
       "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
-      "contentHash": "24b1f0d08f74ff6d2bdf498fef9b7e10cf3809ad47dfc8de0d17debb2f0360ca",
+      "contentHash": "f0a9019b005f5e4db80aab04b1000847fb834397e29558ca1625010f7c5bbaf6",
       "functions": [
+        {
+          "name": "Utils",
+          "params": [
+            "unitSystem"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
         {
           "name": "fetchWeather",
           "params": [
@@ -598,6 +598,7 @@
         {
           "name": "Utils",
           "methods": [
+            "Utils",
             "fetchWeather",
             "fetch",
             "formatWeather",
@@ -614,7 +615,7 @@
             "mapper"
           ],
           "exported": true,
-          "lineCount": 211
+          "lineCount": 221
         }
       ],
       "imports": [
@@ -662,10 +663,11 @@
         }
       ],
       "exports": [
+        "Utils",
         "fetchWeather",
         "Utils"
       ],
-      "totalLines": 222,
+      "totalLines": 236,
       "hasStructuralAnalysis": true
     },
     "src/main/resources/application-http.properties": {
