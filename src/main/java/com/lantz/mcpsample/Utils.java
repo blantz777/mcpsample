@@ -8,6 +8,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+/**
+ * Weather helper for the sample MCP server: geocodes a location name and fetches current conditions
+ * plus a 3-day forecast from Open-Meteo, rendered as a markdown report.
+ */
 public class Utils {
 
   private static final HttpClient HTTP =
@@ -28,6 +32,11 @@ public class Utils {
   private String unitSystem;
 
   private final ObjectMapper mapper = new ObjectMapper();
+
+  /** Creates the helper; the unit system is injected from the {@code weather.units} property. */
+  public Utils() {
+    // no state to initialise
+  }
 
   /**
    * Fetches current conditions and a 3-day forecast for {@code location} from Open-Meteo and
