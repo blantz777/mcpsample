@@ -20,9 +20,16 @@ public class ToolProvider implements McpToolProvider {
 
   final Utils utils;
 
-  /** Creates the provider; Spring populates {@code @Value} fields after construction. */
-  public ToolProvider() {
-    utils = new Utils();
+  /**
+   * Creates the provider; Spring populates {@code @Value} fields after construction.
+   *
+   * @param unitSystem unit system for weather reports, from the {@code weather.units} property
+   *     ({@code "metric"} or anything else for US units)
+   */
+  public ToolProvider(
+      @org.springframework.beans.factory.annotation.Value("${weather.units:us}")
+          final String unitSystem) {
+    utils = new Utils(unitSystem);
   }
 
   /** When {@code false} (default), the hello_world tool is not registered. */

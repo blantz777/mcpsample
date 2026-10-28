@@ -28,14 +28,19 @@ public class Utils {
    * US units (°F, mph, miles); {@code "metric"} yields °C, km/h, km. Temperature and "feels like"
    * therefore default to Fahrenheit.
    */
-  @org.springframework.beans.factory.annotation.Value("${weather.units:us}")
-  private String unitSystem;
+  private final String unitSystem;
 
   private final ObjectMapper mapper = new ObjectMapper();
 
-  /** Creates the helper; the unit system is injected from the {@code weather.units} property. */
-  public Utils() {
-    // no state to initialise
+  /**
+   * Creates the helper. {@code Utils} is not a Spring bean, so the caller supplies the unit system
+   * (normally the {@code weather.units} property, injected into {@link ToolProvider}).
+   *
+   * @param unitSystem {@code "metric"} for metric units; anything else (including {@code null})
+   *     yields US units
+   */
+  public Utils(final String unitSystem) {
+    this.unitSystem = unitSystem;
   }
 
   /**
