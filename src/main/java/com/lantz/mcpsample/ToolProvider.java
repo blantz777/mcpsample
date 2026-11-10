@@ -1,9 +1,9 @@
 package com.lantz.mcpsample;
 
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.lantz.mcp.api.ToolDefinition;
+import com.lantz.mcp.api.ToolParameter;
 import com.lantz.mcpserver.config.McpToolProvider;
-import com.lantz.mcpserver.pojo.ToolDefinition;
-import com.lantz.mcpserver.pojo.ToolParameter;
 import java.util.List;
 import java.util.Locale;
 import org.springframework.stereotype.Component;
@@ -26,10 +26,21 @@ public class ToolProvider implements McpToolProvider {
    * @param unitSystem unit system for weather reports, from the {@code weather.units} property
    *     ({@code "metric"} or anything else for US units)
    */
+  // @Autowired: with a second (test) constructor, Spring no longer picks this one by itself.
+  @org.springframework.beans.factory.annotation.Autowired
   public ToolProvider(
       @org.springframework.beans.factory.annotation.Value("${weather.units:us}")
           final String unitSystem) {
-    utils = new Utils(unitSystem);
+    this(new Utils(unitSystem));
+  }
+
+  /**
+   * Test seam: creates the provider around a supplied {@link Utils}.
+   *
+   * @param utils the weather helper to delegate to
+   */
+  ToolProvider(final Utils utils) {
+    this.utils = utils;
   }
 
   /** When {@code false} (default), the hello_world tool is not registered. */
@@ -71,8 +82,7 @@ public class ToolProvider implements McpToolProvider {
                 true)),
         prompt ->
             prompt.toLowerCase(Locale.ROOT).contains("hello")
-                || prompt.toLowerCase(Locale.ROOT).contains("greet")
-                || prompt.toLowerCase(Locale.ROOT).contains("hello_world"),
+                || prompt.toLowerCase(Locale.ROOT).contains("greet"),
         (args, memoryKey) -> {
           // "name" is optional, so read it with a blank default rather than the strict
           // required-argument helpers other tools use — an absent/blank optional argument

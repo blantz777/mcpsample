@@ -11,9 +11,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * <p>Add to Claude Code (~/.claude/settings.json): { "mcpServers": { "weather": { "command":
  * "java", "args": ["-jar", "/path/to/mcpsample-1.0.0.jar"] } } }
  *
- * <p>The StdioMcpServer CommandLineRunner is auto-configured by com.lantz:mcpserver when
- * spring-webmvc is absent (spring.main.web-application-type=none). This class only needs to start
- * the Spring context.
+ * <p>In the {@code stdio} profile, {@link StdioConfig} registers the StdioMcpServer command-line
+ * runner (spring-webmvc is on the classpath for the {@code http} profile, so nothing is
+ * auto-configured for stdio). This class only needs to start the Spring context.
  */
 @SpringBootApplication
 public final class McpSampleApplication {

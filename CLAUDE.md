@@ -14,6 +14,11 @@ Exposes two tools:
 # → build/libs/mcpsample-1.0.0.jar  (~20 MB, self-contained)
 ```
 
+`check` runs Spotless, PMD and the JaCoCo LINE/BRANCH ≥ 0.95 gate from `lantz.app-conventions`
+(only `McpSampleApplication` is excluded). Through the composite build:
+`cd ~/git/ai/cluster-build && ./check-all.sh mcpsample` (or `./check-all.sh mcpserver` to include it
+with every other mcpserver consumer). Ai-router bundles this jar as its stdio weather server.
+
 ## Run
 
 ```bash
@@ -33,7 +38,7 @@ java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http
   "mcpServers": {
     "weather": {
       "command": "java",
-      "args": ["-jar", "/Users/brian/git/mcpsample/build/libs/mcpsample-1.0.0.jar"]
+      "args": ["-jar", "/Users/brian/git/ai/mcpsample/build/libs/mcpsample-1.0.0.jar"]
     }
   }
 }
@@ -84,6 +89,10 @@ is always present. This means `McpAutoConfiguration` always registers `McpContro
   `CommandLineRunner`, which blocks on stdin until the MCP client closes the connection.
 - **http profile** — web server starts normally. `McpController` is auto-configured at
   `POST /mcp`. No explicit bean registration needed in `HttpConfig`.
+
+The protocol is handled by mcpserver on the official MCP Java SDK: HTTP negotiates 2025-03-26 /
+2025-06-18 / 2025-11-25 and requires an `Mcp-Session-Id` after `initialize`; stdio also accepts
+2024-11-05.
 
 ## HTTP API-key auth (optional)
 
@@ -157,28 +166,29 @@ printf '%s\n%s\n' \
   | java -jar build/libs/mcpsample-1.0.0.jar 2>/dev/null
 ```
 
-**http** (start server first):
+**http** (start server first). Streamable HTTP needs `Accept: application/json,
+text/event-stream` on every request, and the `Mcp-Session-Id` returned by `initialize` on every
+later one (400 without it); responses arrive as SSE `data:` lines:
 ```bash
 java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http &
 
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"test"}}}'
+H=(-H "Content-Type: application/json" -H "Accept: application/json, text/event-stream")
+SID=$(curl -si -X POST http://localhost:8080/mcp "${H[@]}" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}' \
+  | awk -F': ' 'tolower($1)=="mcp-session-id"{print $2}' | tr -d '\r')
 
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"hello_world","arguments":{"name":"Alice"}}}'
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
 
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_weather_forecast","arguments":{"location":"London"}}}'
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_weather_forecast","arguments":{"location":"London"}}}'
 ```
 
 ## Dependencies
 
 | Dependency | Role |
 |---|---|
-| `com.lantz:mcpserver:1.6.0` | MCP protocol, both transports, auto-configuration |
+| `com.lantz:mcpserver:2.1.0` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
 | `spring-boot-starter-web` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider
@@ -231,9 +241,8 @@ public class ToolProvider implements McpToolProvider {
             "Use this tool whenever the user asks about the weather...",
             List.of(new ToolParameter("location", "City name or landmark.")),
             prompt -> prompt.toLowerCase().contains("weather") || ...,
-            (args, key) -> utils.fetchWeather(location),
-            true   // needsNarration — structured markdown report; router narrates via LLM
-        );
+            (args, key) -> utils.fetchWeather(location)
+        );   // needsNarration() stays false — the markdown report is returned as-is
     }
     // Utils.fetchWeather() geocodes via geocoding-api.open-meteo.com, then fetches
     // current conditions + 3-day forecast via api.open-meteo.com (no API key needed)

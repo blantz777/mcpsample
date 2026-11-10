@@ -32,6 +32,12 @@ public class Utils {
 
   private final ObjectMapper mapper = new ObjectMapper();
 
+  /** Base URL of the Open-Meteo geocoding API (overridable in tests). */
+  private final String geocodingBaseUrl;
+
+  /** Base URL of the Open-Meteo forecast API (overridable in tests). */
+  private final String forecastBaseUrl;
+
   /**
    * Creates the helper. {@code Utils} is not a Spring bean, so the caller supplies the unit system
    * (normally the {@code weather.units} property, injected into {@link ToolProvider}).
@@ -40,7 +46,20 @@ public class Utils {
    *     yields US units
    */
   public Utils(final String unitSystem) {
+    this(unitSystem, "https://geocoding-api.open-meteo.com", "https://api.open-meteo.com");
+  }
+
+  /**
+   * Test seam: creates the helper against alternative API base URLs (e.g. a local WireMock).
+   *
+   * @param unitSystem see {@link #Utils(String)}
+   * @param geocodingBaseUrl base URL of the geocoding API, without trailing slash
+   * @param forecastBaseUrl base URL of the forecast API, without trailing slash
+   */
+  Utils(final String unitSystem, final String geocodingBaseUrl, final String forecastBaseUrl) {
     this.unitSystem = unitSystem;
+    this.geocodingBaseUrl = geocodingBaseUrl;
+    this.forecastBaseUrl = forecastBaseUrl;
   }
 
   /**
@@ -64,9 +83,16 @@ public class Utils {
     // Strip everything after the first comma (e.g. ", NV" or ", California") since the
     // Open-Meteo geocoding API searches by city name only and returns no results for
     // "Las Vegas, NV" but finds "Las Vegas" fine.
-    String cityName = location.contains(",") ? location.split(",")[0].strip() : location;
+    // The first non-blank part, so ",NV" looks up "NV" rather than an empty name.
+    String cityName =
+        java.util.Arrays.stream(location.split(","))
+            .map(String::strip)
+            .filter(part -> !part.isEmpty())
+            .findFirst()
+            .orElse(location.strip());
     String geoUrl =
-        "https://geocoding-api.open-meteo.com/v1/search?name="
+        geocodingBaseUrl
+            + "/v1/search?name="
             + java.net.URLEncoder.encode(cityName, java.nio.charset.StandardCharsets.UTF_8)
             + "&count=1&language=en&format=json";
     JsonNode geoData = fetch(geoUrl);
@@ -85,7 +111,8 @@ public class Utils {
     String tempUnit = usUnits ? "fahrenheit" : "celsius";
     String windUnit = usUnits ? "mph" : "kmh";
     String forecastUrl =
-        "https://api.open-meteo.com/v1/forecast"
+        forecastBaseUrl
+            + "/v1/forecast"
             + "?latitude="
             + lat
             + "&longitude="
@@ -101,7 +128,7 @@ public class Utils {
             + "&precipitation_unit="
             + (usUnits ? "inch" : "mm")
             + "&timezone="
-            + timezone.replace("/", "%2F")
+            + java.net.URLEncoder.encode(timezone, java.nio.charset.StandardCharsets.UTF_8)
             + "&forecast_days=3";
     JsonNode forecast = fetch(forecastUrl);
 
@@ -178,24 +205,26 @@ public class Utils {
     String tempUnit = usUnits ? "°F" : "°C";
 
     builder.append("## 3-Day Forecast\n\n");
+    // path(i), not get(i): a daily array shorter than "time" (or missing) reads as the "?"
+    // default instead of throwing a NullPointerException.
     for (int i = 0; i < dates.size(); i++) {
       builder
           .append("**")
-          .append(dates.get(i).asText())
+          .append(dates.path(i).asText())
           .append("**\n- High: ")
-          .append(maxTemps.get(i).asText("?"))
+          .append(maxTemps.path(i).asText("?"))
           .append(tempUnit)
           .append(" / Low: ")
-          .append(minTemps.get(i).asText("?"))
+          .append(minTemps.path(i).asText("?"))
           .append(tempUnit)
           .append("\n- ")
-          .append(wmoDescription(codes.get(i).asInt(-1)))
+          .append(wmoDescription(codes.path(i).asInt(-1)))
           .append("\n- Precip chance: ")
-          .append(precip.get(i).asText("0"))
+          .append(precip.path(i).asText("0"))
           .append("%\n- Sunrise: ")
-          .append(sunrises.get(i).asText("?"))
+          .append(sunrises.path(i).asText("?"))
           .append(" / Sunset: ")
-          .append(sunsets.get(i).asText("?"))
+          .append(sunsets.path(i).asText("?"))
           .append("\n\n");
     }
   }
@@ -230,6 +259,7 @@ public class Utils {
 
   private static String windDirection(final int degrees) {
     String[] dirs = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-    return dirs[(int) Math.round(degrees / 45.0) % 8];
+    // floorMod, not %: a negative heading would otherwise give a negative index.
+    return dirs[Math.floorMod((int) Math.round(degrees / 45.0), 8)];
   }
 }

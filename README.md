@@ -11,7 +11,7 @@ Provides two tools:
   **Disabled by default** — enable with `tools.hello-world.enabled=true`.
 - **`get_weather_forecast`** — returns current conditions and a 3-day forecast for any
   location using the free [Open-Meteo](https://open-meteo.com) API (no key required).
-  Result is narrated by an LLM before being returned (`needsNarration = true`).
+  Returns a Markdown report; like `hello_world` it keeps the default `needsNarration = false`.
 
 Supports two transports selected by Spring Boot profile:
 
@@ -143,26 +143,31 @@ Edit `~/.claude/settings.json`:
 
 ### Test from the command line
 
+Streamable HTTP (implemented by mcpserver on the official MCP Java SDK) needs `Accept:
+application/json, text/event-stream` on every request and the `Mcp-Session-Id` returned by
+`initialize` on every later one (400 without it). Responses arrive as SSE `data:` lines.
+
 ```bash
-# Initialize
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"test"}}}'
+H=(-H "Content-Type: application/json" -H "Accept: application/json, text/event-stream")
+
+# Initialize and capture the session id
+SID=$(curl -si -X POST http://localhost:8080/mcp "${H[@]}" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}' \
+  | awk -F': ' 'tolower($1)=="mcp-session-id"{print $2}' | tr -d '\r')
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
 
 # List tools
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 
-# Call the hello_world tool
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"hello_world","arguments":{"name":"Alice"}}}'
+# Call the hello_world tool (needs tools.hello-world.enabled=true)
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"hello_world","arguments":{"name":"Alice"}}}'
 
 # Call the weather tool
-curl -s -X POST http://localhost:8080/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_weather_forecast","arguments":{"location":"London"}}}'
+curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
+  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"get_weather_forecast","arguments":{"location":"London"}}}'
 ```
 
 ### How it works
@@ -350,13 +355,12 @@ Transport selection:
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-web'  // both transports
-implementation 'com.lantz:mcpserver:1.6.0'                          // MCP protocol + auto-config
+implementation 'com.lantz:mcpserver:2.1.0'                          // MCP protocol + auto-config
 ```
 
-The `com.lantz:mcpserver` library must be published to local Maven first:
-```bash
-cd ../mcpserver && ./gradlew publishToMavenLocal
-```
+Build through the composite build, which substitutes mcpserver's source:
+`cd ~/git/ai/cluster-build && ./check-all.sh mcpsample`. To build this repo on its own, publish the
+libraries to `~/.m2` first (`./gradlew publishLibraries` in cluster-build).
 
 ## Exploring the codebase
 

@@ -1,36 +1,36 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "5f321cc676f9920ecfea815bcdab3ac1e59dad0d",
-  "generatedAt": "2026-10-28T16:54:43.049Z",
+  "gitCommitHash": "ae1cd8416e4104541cbbf27a7a66f36b854a8c7e",
+  "generatedAt": "2026-11-09T21:10:31.604Z",
   "files": {
     "CLAUDE.md": {
       "filePath": "CLAUDE.md",
-      "contentHash": "7b4fcab4064e2b07945d9caad1adb535b3e52a654fd47260c41d3421e5c2f1d7",
+      "contentHash": "17cd5abf50f635a9b483a73fdf0542dea07f31aae4bd97ca8d8ecead04bf2d15",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 251,
+      "totalLines": 260,
       "hasStructuralAnalysis": true
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "7198688cc3307fb70bb881158cb0ff9dbb205e58f2fd314bac8de6137193dc34",
+      "contentHash": "0b79a1360c14d82075913b2388fac7faa555563cd2bb3720727eb16b37a457a2",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 360,
+      "totalLines": 377,
       "hasStructuralAnalysis": true
     },
     "build.gradle": {
       "filePath": "build.gradle",
-      "contentHash": "7fade8b4ded9b62614b508eb6da87df9e32e5c4ecfb002b2f7b6b429b781f5a9",
+      "contentHash": "f81d6a797471f7bfbaafb8c8aa2b59923d8f55a5606623ab6b8519fd3e0371b1",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 59,
+      "totalLines": 42,
       "hasStructuralAnalysis": false
     },
     "gradle/wrapper/gradle-wrapper.jar": {
@@ -73,24 +73,14 @@
       "totalLines": 94,
       "hasStructuralAnalysis": false
     },
-    "pmd-ruleset.xml": {
-      "filePath": "pmd-ruleset.xml",
-      "contentHash": "e6d210bc28adbe3b4da102bafa07f1631af45cd896f2c01e62f5de05c2909210",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 69,
-      "hasStructuralAnalysis": false
-    },
     "settings.gradle": {
       "filePath": "settings.gradle",
-      "contentHash": "ca82c18f13aa0e61e157de1eeeac524d3d66550cb2ed3fb8c610bc809563de3e",
+      "contentHash": "97312bfb76a447f0ca352aa50474039269e17e5bc506ecd7619f043a25e2d58b",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 2,
+      "totalLines": 6,
       "hasStructuralAnalysis": false
     },
     "src/main/java/com/lantz/mcpsample/ApiKeyAuthFilter.java": {
@@ -266,7 +256,7 @@
     },
     "src/main/java/com/lantz/mcpsample/McpSampleApplication.java": {
       "filePath": "src/main/java/com/lantz/mcpsample/McpSampleApplication.java",
-      "contentHash": "2f991d4d5d5bb025f8a806f384af77bcd5e42bfb0e041c8c6cc528080a8736b0",
+      "contentHash": "c91bf5487e0b2384ed7b3964eaab872e0bee5af8af821f6bb83800d2f8fe3951",
       "functions": [
         {
           "name": "McpSampleApplication",
@@ -391,7 +381,7 @@
     },
     "src/main/java/com/lantz/mcpsample/ToolProvider.java": {
       "filePath": "src/main/java/com/lantz/mcpsample/ToolProvider.java",
-      "contentHash": "ceb8446897170efee6ba91738ad892f3acfe065bdf69bc0b9ab179b4a78d1db8",
+      "contentHash": "6f94259fc1079c6bc6453ce9b0c53be53eaf7f647ae74fe3c1cd8bb9268cd368",
       "functions": [
         {
           "name": "ToolProvider",
@@ -399,7 +389,15 @@
             "unitSystem"
           ],
           "exported": true,
-          "lineCount": 5
+          "lineCount": 6
+        },
+        {
+          "name": "ToolProvider",
+          "params": [
+            "utils"
+          ],
+          "exported": true,
+          "lineCount": 3
         },
         {
           "name": "mcpServerName",
@@ -427,7 +425,7 @@
           "params": [],
           "returnType": "ToolDefinition",
           "exported": false,
-          "lineCount": 27
+          "lineCount": 26
         },
         {
           "name": "weatherTool",
@@ -442,6 +440,7 @@
           "name": "ToolProvider",
           "methods": [
             "ToolProvider",
+            "ToolProvider",
             "mcpServerName",
             "mcpServerVersion",
             "toolDefinitions",
@@ -454,7 +453,7 @@
             "DEFAULT_GREETEE"
           ],
           "exported": true,
-          "lineCount": 108
+          "lineCount": 118
         }
       ],
       "imports": [
@@ -465,21 +464,21 @@
           ]
         },
         {
-          "source": "com.lantz.mcpserver.config.McpToolProvider",
-          "specifiers": [
-            "McpToolProvider"
-          ]
-        },
-        {
-          "source": "com.lantz.mcpserver.pojo.ToolDefinition",
+          "source": "com.lantz.mcp.api.ToolDefinition",
           "specifiers": [
             "ToolDefinition"
           ]
         },
         {
-          "source": "com.lantz.mcpserver.pojo.ToolParameter",
+          "source": "com.lantz.mcp.api.ToolParameter",
           "specifiers": [
             "ToolParameter"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.config.McpToolProvider",
+          "specifiers": [
+            "McpToolProvider"
           ]
         },
         {
@@ -508,12 +507,12 @@
         "toolDefinitions",
         "ToolProvider"
       ],
-      "totalLines": 126,
+      "totalLines": 136,
       "hasStructuralAnalysis": true
     },
     "src/main/java/com/lantz/mcpsample/Utils.java": {
       "filePath": "src/main/java/com/lantz/mcpsample/Utils.java",
-      "contentHash": "f0a9019b005f5e4db80aab04b1000847fb834397e29558ca1625010f7c5bbaf6",
+      "contentHash": "33e20af99b80bb626d59689fd779b3269760ecd06c65fe215298b3589a29793d",
       "functions": [
         {
           "name": "Utils",
@@ -524,13 +523,23 @@
           "lineCount": 3
         },
         {
+          "name": "Utils",
+          "params": [
+            "unitSystem",
+            "geocodingBaseUrl",
+            "forecastBaseUrl"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
           "name": "fetchWeather",
           "params": [
             "location"
           ],
           "returnType": "String",
           "exported": true,
-          "lineCount": 50
+          "lineCount": 58
         },
         {
           "name": "fetch",
@@ -573,7 +582,7 @@
           ],
           "returnType": "void",
           "exported": false,
-          "lineCount": 34
+          "lineCount": 36
         },
         {
           "name": "wmoDescription",
@@ -591,13 +600,14 @@
           ],
           "returnType": "String",
           "exported": false,
-          "lineCount": 4
+          "lineCount": 5
         }
       ],
       "classes": [
         {
           "name": "Utils",
           "methods": [
+            "Utils",
             "Utils",
             "fetchWeather",
             "fetch",
@@ -612,10 +622,12 @@
             "HTTP_OK",
             "REPORT_CAPACITY",
             "unitSystem",
-            "mapper"
+            "mapper",
+            "geocodingBaseUrl",
+            "forecastBaseUrl"
           ],
           "exported": true,
-          "lineCount": 221
+          "lineCount": 251
         }
       ],
       "imports": [
@@ -667,7 +679,7 @@
         "fetchWeather",
         "Utils"
       ],
-      "totalLines": 236,
+      "totalLines": 266,
       "hasStructuralAnalysis": true
     },
     "src/main/resources/application-http.properties": {
@@ -709,6 +721,661 @@
       "exports": [],
       "totalLines": 21,
       "hasStructuralAnalysis": false
+    },
+    "src/test/java/com/lantz/mcpsample/ApiKeyAuthFilterTest.java": {
+      "filePath": "src/test/java/com/lantz/mcpsample/ApiKeyAuthFilterTest.java",
+      "contentHash": "4cfc9c42f0874f440e71cff443670933593bcd87080bf0639798727854441ba4",
+      "functions": [
+        {
+          "name": "matchingKeyPassesThrough",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "missingKeyIsRejected",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "wrongKeyIsRejected",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "assertRejected",
+          "params": [
+            "req"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiKeyAuthFilterTest",
+          "methods": [
+            "matchingKeyPassesThrough",
+            "missingKeyIsRejected",
+            "wrongKeyIsRejected",
+            "assertRejected"
+          ],
+          "properties": [
+            "filter"
+          ],
+          "exported": false,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.assertj.core.api.Assertions.assertThat",
+          "specifiers": [
+            "assertThat"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        },
+        {
+          "source": "org.springframework.mock.web.MockFilterChain",
+          "specifiers": [
+            "MockFilterChain"
+          ]
+        },
+        {
+          "source": "org.springframework.mock.web.MockHttpServletRequest",
+          "specifiers": [
+            "MockHttpServletRequest"
+          ]
+        },
+        {
+          "source": "org.springframework.mock.web.MockHttpServletResponse",
+          "specifiers": [
+            "MockHttpServletResponse"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/mcpsample/ConfigTest.java": {
+      "filePath": "src/test/java/com/lantz/mcpsample/ConfigTest.java",
+      "contentHash": "b1fd9c975c523f9e0a804d9dce882c770de63a88b38338bab1f8dd21487896a1",
+      "functions": [
+        {
+          "name": "filterEnabledWhenKeySet",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "filterDisabledWhenKeyBlank",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "filterDisabledWhenKeyNull",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "stdioConfigCreatesServer",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConfigTest",
+          "methods": [
+            "filterEnabledWhenKeySet",
+            "filterDisabledWhenKeyBlank",
+            "filterDisabledWhenKeyNull",
+            "stdioConfigCreatesServer"
+          ],
+          "properties": [
+            "http"
+          ],
+          "exported": false,
+          "lineCount": 28
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.assertj.core.api.Assertions.assertThat",
+          "specifiers": [
+            "assertThat"
+          ]
+        },
+        {
+          "source": "com.lantz.mcpserver.service.StdioMcpServer",
+          "specifiers": [
+            "StdioMcpServer"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.web.servlet.FilterRegistrationBean",
+          "specifiers": [
+            "FilterRegistrationBean"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/mcpsample/McpSampleApplicationTest.java": {
+      "filePath": "src/test/java/com/lantz/mcpsample/McpSampleApplicationTest.java",
+      "contentHash": "db5638c9beb1fe8ae2e68da3aea45ece90755318346cb0797462eac962ce9fee",
+      "functions": [
+        {
+          "name": "contextStartsAndRegistersTheWeatherTool",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "McpSampleApplicationTest",
+          "methods": [
+            "contextStartsAndRegistersTheWeatherTool"
+          ],
+          "properties": [
+            "tools"
+          ],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.assertj.core.api.Assertions.assertThat",
+          "specifiers": [
+            "assertThat"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Autowired",
+          "specifiers": [
+            "Autowired"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.test.context.SpringBootTest",
+          "specifiers": [
+            "SpringBootTest"
+          ]
+        },
+        {
+          "source": "org.springframework.test.context.ActiveProfiles",
+          "specifiers": [
+            "ActiveProfiles"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/mcpsample/ToolProviderTest.java": {
+      "filePath": "src/test/java/com/lantz/mcpsample/ToolProviderTest.java",
+      "contentHash": "726006af6d6a9b0d523c30ccfec5fd17fbe760f0f21894eb28c70c4f5e514d68",
+      "functions": [
+        {
+          "name": "tool",
+          "params": [
+            "name"
+          ],
+          "returnType": "ToolDefinition",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "serverIdentity",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "helloWorldDisabledByDefault",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "helloWorldRegisteredWhenEnabled",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "weatherMatcherKeywords",
+          "params": [
+            "prompt"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "weatherMatcherRejectsOther",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "helloMatcherKeywords",
+          "params": [
+            "prompt"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "helloMatcherRejectsOther",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "helloGreetsByName",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "helloDefaultsToStranger",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "weatherDelegatesToUtils",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "weatherRequiresLocation",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "ToolProviderTest",
+          "methods": [
+            "tool",
+            "serverIdentity",
+            "helloWorldDisabledByDefault",
+            "helloWorldRegisteredWhenEnabled",
+            "weatherMatcherKeywords",
+            "weatherMatcherRejectsOther",
+            "helloMatcherKeywords",
+            "helloMatcherRejectsOther",
+            "helloGreetsByName",
+            "helloDefaultsToStranger",
+            "weatherDelegatesToUtils",
+            "weatherRequiresLocation"
+          ],
+          "properties": [
+            "mapper",
+            "utils",
+            "provider"
+          ],
+          "exported": false,
+          "lineCount": 102
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.assertj.core.api.Assertions.assertThat",
+          "specifiers": [
+            "assertThat"
+          ]
+        },
+        {
+          "source": "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "specifiers": [
+            "assertThatThrownBy"
+          ]
+        },
+        {
+          "source": "org.mockito.Mockito.mock",
+          "specifiers": [
+            "mock"
+          ]
+        },
+        {
+          "source": "org.mockito.Mockito.verifyNoInteractions",
+          "specifiers": [
+            "verifyNoInteractions"
+          ]
+        },
+        {
+          "source": "org.mockito.Mockito.when",
+          "specifiers": [
+            "when"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.lantz.mcp.api.ToolDefinition",
+          "specifiers": [
+            "ToolDefinition"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.params.ParameterizedTest",
+          "specifiers": [
+            "ParameterizedTest"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.params.provider.ValueSource",
+          "specifiers": [
+            "ValueSource"
+          ]
+        },
+        {
+          "source": "org.springframework.test.util.ReflectionTestUtils",
+          "specifiers": [
+            "ReflectionTestUtils"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/mcpsample/UtilsTest.java": {
+      "filePath": "src/test/java/com/lantz/mcpsample/UtilsTest.java",
+      "contentHash": "b789815d49b16421fee4153f8e86855ed6b0005ebac5b1d0d8df552c274ffaa1",
+      "functions": [
+        {
+          "name": "start",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "stop",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "reset",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "utils",
+          "params": [
+            "units"
+          ],
+          "returnType": "Utils",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "forecastJson",
+          "params": [],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "usUnitsReportStripsQualifierAndCoversAllCodes",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 59
+        },
+        {
+          "name": "metricUnitsAndMissingFieldsUseDefaults",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "shortDailyArraysNegativeWindAndLeadingCommaDoNotFail",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "blankLocationIsLookedUpAsIs",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "nullUnitsDefaultToUsAndEmptyForecastHasOnlyHeader",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "publicConstructorBuildsInstance",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "emptyResultsThrowLocationNotFound",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "missingResultsThrowLocationNotFound",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "non200StatusThrows",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "UtilsTest",
+          "methods": [
+            "start",
+            "stop",
+            "reset",
+            "utils",
+            "forecastJson",
+            "usUnitsReportStripsQualifierAndCoversAllCodes",
+            "metricUnitsAndMissingFieldsUseDefaults",
+            "shortDailyArraysNegativeWindAndLeadingCommaDoNotFail",
+            "blankLocationIsLookedUpAsIs",
+            "nullUnitsDefaultToUsAndEmptyForecastHasOnlyHeader",
+            "publicConstructorBuildsInstance",
+            "emptyResultsThrowLocationNotFound",
+            "missingResultsThrowLocationNotFound",
+            "non200StatusThrows"
+          ],
+          "properties": [
+            "wm",
+            "GEO_OK",
+            "CODES"
+          ],
+          "exported": false,
+          "lineCount": 221
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.aResponse",
+          "specifiers": [
+            "aResponse"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.equalTo",
+          "specifiers": [
+            "equalTo"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.get",
+          "specifiers": [
+            "get"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor",
+          "specifiers": [
+            "getRequestedFor"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.okJson",
+          "specifiers": [
+            "okJson"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo",
+          "specifiers": [
+            "urlPathEqualTo"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig",
+          "specifiers": [
+            "wireMockConfig"
+          ]
+        },
+        {
+          "source": "org.assertj.core.api.Assertions.assertThat",
+          "specifiers": [
+            "assertThat"
+          ]
+        },
+        {
+          "source": "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "specifiers": [
+            "assertThatThrownBy"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.WireMockServer",
+          "specifiers": [
+            "WireMockServer"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.AfterAll",
+          "specifiers": [
+            "AfterAll"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.BeforeAll",
+          "specifiers": [
+            "BeforeAll"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.BeforeEach",
+          "specifiers": [
+            "BeforeEach"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 240,
+      "hasStructuralAnalysis": true
     }
   }
 }
