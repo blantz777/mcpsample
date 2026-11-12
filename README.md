@@ -24,7 +24,7 @@ Supports two transports selected by Spring Boot profile:
 
 ## Requirements
 
-- Java 21+
+- Java 27+
 - Internet access (calls Open-Meteo's geocoding and forecast APIs for weather data)
 
 ---
