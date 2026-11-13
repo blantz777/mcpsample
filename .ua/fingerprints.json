@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "ae1cd8416e4104541cbbf27a7a66f36b854a8c7e",
-  "generatedAt": "2026-11-09T21:10:31.604Z",
+  "gitCommitHash": "4b15d0899dd8fd715ed8e2cb4670db9563dcedd7",
+  "generatedAt": "2026-11-13T19:37:56.177Z",
   "files": {
     "CLAUDE.md": {
       "filePath": "CLAUDE.md",
-      "contentHash": "17cd5abf50f635a9b483a73fdf0542dea07f31aae4bd97ca8d8ecead04bf2d15",
+      "contentHash": "d82f34dc1d408889aac76d325a9135602899a480c16ad3c9e9b0035da4dc7558",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -15,7 +15,7 @@
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "0b79a1360c14d82075913b2388fac7faa555563cd2bb3720727eb16b37a457a2",
+      "contentHash": "131e5c3f52a3f1934a51ed8d722a99cc4c0eed2702ddba447f09f30ae6a7622e",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -25,7 +25,7 @@
     },
     "build.gradle": {
       "filePath": "build.gradle",
-      "contentHash": "f81d6a797471f7bfbaafb8c8aa2b59923d8f55a5606623ab6b8519fd3e0371b1",
+      "contentHash": "a84750cb40c66b518d695ef968cfebff951b425eb57d0ee0fdf6e0d8915a8480",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -35,27 +35,27 @@
     },
     "gradle/wrapper/gradle-wrapper.jar": {
       "filePath": "gradle/wrapper/gradle-wrapper.jar",
-      "contentHash": "23397ebec7143ce2ef8966e5fd817afc0f7e465d4ff9c9686608d2f72e19427c",
+      "contentHash": "757105e13c4b735e1cb96dfcdfbcd91cb6e244651205d920e6c5f61688821ec8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 163,
+      "totalLines": 185,
       "hasStructuralAnalysis": false
     },
     "gradle/wrapper/gradle-wrapper.properties": {
       "filePath": "gradle/wrapper/gradle-wrapper.properties",
-      "contentHash": "9efd7948359a68d9c80aa8d5df1717af1415c440b59d493040d3cfbd13885383",
+      "contentHash": "ce6651f61cd5c8827ffa10f4ebc400d9363745b0de5616cc4fc8140627c6a943",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 8,
+      "totalLines": 10,
       "hasStructuralAnalysis": false
     },
     "gradlew": {
       "filePath": "gradlew",
-      "contentHash": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "contentHash": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -65,12 +65,12 @@
     },
     "gradlew.bat": {
       "filePath": "gradlew.bat",
-      "contentHash": "9ca26d733ada3a45f27b2151288f54e75c9f95b287d1f82ef942ec5cc2d4f006",
+      "contentHash": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 94,
+      "totalLines": 113,
       "hasStructuralAnalysis": false
     },
     "settings.gradle": {
