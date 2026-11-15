@@ -188,7 +188,7 @@ curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
 
 | Dependency | Role |
 |---|---|
-| `com.lantz:mcpserver:2.1.0` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
+| `com.lantz:mcpserver:2.1.1-SNAPSHOT` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
 | `spring-boot-starter-web` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider

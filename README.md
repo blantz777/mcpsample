@@ -355,12 +355,13 @@ Transport selection:
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-web'  // both transports
-implementation 'com.lantz:mcpserver:2.1.0'                          // MCP protocol + auto-config
+implementation 'com.lantz:mcpserver:2.1.1-SNAPSHOT'                 // MCP protocol + auto-config
 ```
 
 Build through the composite build, which substitutes mcpserver's source:
-`cd ~/git/ai/cluster-build && ./check-all.sh mcpsample`. To build this repo on its own, publish the
-libraries to `~/.m2` first (`./gradlew publishLibraries` in cluster-build).
+`cd ~/git/ai/cluster-build && ./check-all.sh mcpsample`. Built on its own, this repo resolves the
+library snapshots from the Forgejo Maven registry (credentials `forgejoMavenUser` /
+`forgejoMavenToken` in `~/.gradle/gradle.properties`).
 
 ## Exploring the codebase
 

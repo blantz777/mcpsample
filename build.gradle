@@ -24,13 +24,12 @@ group = 'com.lantz'
 version = '1.0.0'
 
 repositories {
-    mavenLocal()       // com.lantz:mcpserver when built on its own (cluster-build substitutes source)
     mavenCentral()
 }
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'com.lantz:mcpserver:2.1.0'
+    implementation 'com.lantz:mcpserver:2.1.1-SNAPSHOT'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'com.github.tomakehurst:wiremock-standalone:3.0.1'
