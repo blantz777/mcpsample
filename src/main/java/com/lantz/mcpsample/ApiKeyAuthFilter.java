@@ -47,7 +47,13 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
       final FilterChain filterChain)
       throws ServletException, IOException {
     final String provided = request.getHeader(headerName);
-    if (apiKey.equals(provided)) {
+    final boolean matches =
+        java.security.MessageDigest.isEqual(
+            apiKey.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+            provided == null
+                ? new byte[0]
+                : provided.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    if (matches) {
       filterChain.doFilter(request, response);
     } else {
       log.warn(
