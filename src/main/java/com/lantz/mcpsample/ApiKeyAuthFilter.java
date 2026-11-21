@@ -57,6 +57,7 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
           headerName);
       response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
       response.setContentType("application/json");
+      response.setCharacterEncoding("UTF-8");
       response
           .getWriter()
           .write("{\"error\":\"unauthorized: missing or invalid " + headerName + " header\"}");
