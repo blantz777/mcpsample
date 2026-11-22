@@ -345,7 +345,7 @@ Transport selection:
 
 - **`stdio` profile** — `spring.main.web-application-type=none` disables the web server;
   `StdioConfig` registers `StdioMcpServer` explicitly (auto-config skips it when
-  `spring-boot-starter-web` is on the classpath).
+  `spring-boot-starter-webmvc` is on the classpath).
 - **`http` profile** — web server starts normally; `McpAutoConfiguration` detects
   `DispatcherServlet` and registers `McpController` at `POST /mcp`.
 
@@ -354,7 +354,7 @@ Transport selection:
 ## Dependencies
 
 ```groovy
-implementation 'org.springframework.boot:spring-boot-starter-web'  // both transports
+implementation 'org.springframework.boot:spring-boot-starter-webmvc'  // both transports
 implementation 'com.lantz:mcpserver:2.1.1-SNAPSHOT'                 // MCP protocol + auto-config
 ```
 
