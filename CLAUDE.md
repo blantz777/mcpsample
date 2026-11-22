@@ -80,7 +80,7 @@ src/main/resources/
 
 ## Profile design
 
-`spring-boot-starter-web` is on the classpath for both profiles, so `DispatcherServlet`
+`spring-boot-starter-webmvc` is on the classpath for both profiles, so `DispatcherServlet`
 is always present. This means `McpAutoConfiguration` always registers `McpController`
 (HTTP transport) and never auto-registers `StdioMcpServer`.
 
@@ -189,7 +189,7 @@ curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
 | Dependency | Role |
 |---|---|
 | `com.lantz:mcpserver:2.1.1-SNAPSHOT` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
-| `spring-boot-starter-web` | Web server (HTTP profile) + shared Spring context |
+| `spring-boot-starter-webmvc` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider
 
