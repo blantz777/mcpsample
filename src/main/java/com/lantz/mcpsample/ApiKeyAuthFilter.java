@@ -58,18 +58,9 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
       response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
       response.setContentType("application/json");
       response.setCharacterEncoding("UTF-8");
-      try {
-        response
-            .getWriter()
-            .write("{\"error\":\"unauthorized: missing or invalid " + headerName + " header\"}");
-      } catch (final IOException e) {
-        log.warn(
-            "ApiKeyAuthFilter: failed to write error response for {} {} — {}",
-            request.getMethod(),
-            request.getRequestURI(),
-            headerName,
-            e);
-      }
+      response
+          .getWriter()
+          .write("{\"error\":\"unauthorized: missing or invalid " + headerName + " header\"}");
     }
   }
 }
