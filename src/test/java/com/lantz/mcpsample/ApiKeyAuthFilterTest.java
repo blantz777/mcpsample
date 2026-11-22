@@ -44,7 +44,7 @@ class ApiKeyAuthFilterTest {
 
     assertThat(chain.getRequest()).isNull();
     assertThat(res.getStatus()).isEqualTo(401);
-    assertThat(res.getContentType()).isEqualTo("application/json");
+    assertThat(res.getContentType()).isEqualTo("application/json;charset=UTF-8");
     assertThat(res.getContentAsString())
         .isEqualTo("{\"error\":\"unauthorized: missing or invalid X-API-Key header\"}");
   }
