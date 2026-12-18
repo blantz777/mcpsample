@@ -257,3 +257,11 @@ as default methods by `McpToolProvider` — no need to implement them.
 Add another private method returning a `ToolDefinition` and include it in the `List.of()`
 in `toolDefinitions()`. Both transports serve the updated list automatically — no other
 changes needed.
+
+## Licence headers
+
+Every new file carries the licence notice (cluster-build#55; the rule is in `~/git/ai/CLAUDE.md`,
+"Licence headers on every new file"). Java: Spotless adds it on compile. Shell, Python, JavaScript
+and TypeScript: add `# SPDX-License-Identifier: GPL-3.0-or-later` and
+`# Copyright (C) 2026 Brian Lantz` (`//` in JS/TS) after any `#!` line, or run
+`python3 ../cluster-build/ops/lint/licence_headers.py apply .`. CI's lint fails a push without them.
