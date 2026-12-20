@@ -251,4 +251,40 @@ class UtilsTest {
         .isInstanceOf(IllegalStateException.class)
         .hasMessageStartingWith("HTTP 503 from: " + wm.baseUrl() + "/v1/search?name=Paris");
   }
+
+  @Test
+  void resultsThatAreNotAnArrayThrowLocationNotFound() {
+    wm.stubFor(
+        get(urlPathEqualTo("/v1/search"))
+            .willReturn(okJson("{\"results\":{\"latitude\":1,\"longitude\":2}}")));
+    assertThatThrownBy(() -> utils("us").fetchWeather("Atlantis"))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessage("Location not found: Atlantis");
+  }
+
+  @Test
+  void metricForecastLinesUseCelsius() throws Exception {
+    wm.stubFor(get(urlPathEqualTo("/v1/search")).willReturn(okJson(GEO_OK)));
+    wm.stubFor(
+        get(urlPathEqualTo("/v1/forecast"))
+            .willReturn(
+                okJson(
+                    "{\"current\":{\"wind_direction_10m\":100},"
+                        + "\"daily\":{\"time\":[\"2026-11-01\"],"
+                        + "\"temperature_2m_max\":[21],\"temperature_2m_min\":[9]}}")));
+
+    assertThat(utils("metric").fetchWeather("Las Vegas"))
+        .contains("- High: 21°C / Low: 9°C")
+        .contains("from E");
+  }
+
+  @Test
+  void windDirectionRoundsToTheNearestCompassPoint() throws Exception {
+    wm.stubFor(get(urlPathEqualTo("/v1/search")).willReturn(okJson(GEO_OK)));
+    wm.stubFor(
+        get(urlPathEqualTo("/v1/forecast"))
+            .willReturn(okJson("{\"current\":{\"wind_direction_10m\":350}}")));
+
+    assertThat(utils("us").fetchWeather("Las Vegas")).contains("from N");
+  }
 }
