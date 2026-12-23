@@ -355,7 +355,7 @@ Transport selection:
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-webmvc'  // both transports
-implementation 'net.blantz:mcpserver:2.1.1-SNAPSHOT'                 // MCP protocol + auto-config
+implementation 'net.blantz:mcpserver:2.1.2'                 // MCP protocol + auto-config
 ```
 
 Build through the composite build, which substitutes mcpserver's source:

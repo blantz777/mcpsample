@@ -188,7 +188,7 @@ curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
 
 | Dependency | Role |
 |---|---|
-| `net.blantz:mcpserver:2.1.1-SNAPSHOT` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
+| `net.blantz:mcpserver:2.1.2` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
 | `spring-boot-starter-webmvc` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider
