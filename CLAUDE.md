@@ -14,7 +14,7 @@ Exposes two tools:
 # → build/libs/mcpsample-1.0.0.jar  (~20 MB, self-contained)
 ```
 
-`check` runs Spotless, PMD and the JaCoCo LINE/BRANCH ≥ 0.95 gate from `lantz.app-conventions`
+`check` runs Spotless, PMD and the JaCoCo LINE/BRANCH ≥ 0.95 gate from `net.blantz.app-conventions`
 (only `McpSampleApplication` is excluded). Through the composite build:
 `cd ~/git/ai/cluster-build && ./check-all.sh mcpsample` (or `./check-all.sh mcpserver` to include it
 with every other mcpserver consumer). Ai-router bundles this jar as its stdio weather server.
