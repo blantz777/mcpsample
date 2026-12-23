@@ -13,7 +13,7 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcpsample;
+package net.blantz.mcpsample;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -34,7 +34,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * <p>This filter is only registered (via {@link HttpConfig}) when {@code mcp.api-key} is set to a
  * non-blank value, so the default reference server remains open and existing smoke tests are
  * unaffected. It demonstrates connecting an authenticated client — e.g. the {@code
- * com.lantz:mcpclient} {@code ExternalMcpRegistry} with {@code
+ * net.blantz:mcpclient} {@code ExternalMcpRegistry} with {@code
  * mcp.http.servers[N].headers[M]=X-API-Key: <key>}.
  */
 public class ApiKeyAuthFilter extends OncePerRequestFilter {

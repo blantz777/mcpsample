@@ -13,11 +13,11 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcpsample;
+package net.blantz.mcpsample;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.lantz.mcpserver.service.StdioMcpServer;
+import net.blantz.mcpserver.service.StdioMcpServer;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 

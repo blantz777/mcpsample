@@ -1,7 +1,7 @@
 # mcpsample — MCP Server Reference Implementation
 
 A minimal reference implementation showing how to build an MCP (Model Context Protocol)
-server using the [`com.lantz:mcpserver`](../mcpserver) library.
+server using the [`net.blantz:mcpserver`](../mcpserver) library.
 
 Provides two tools:
 
@@ -123,7 +123,7 @@ java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http \
 ```
 
 Requests without a matching header get `401 Unauthorized`. Clients built on
-`com.lantz:mcpclient` authenticate via `mcp.http.servers[N].headers[M]=X-API-Key: <key>`.
+`net.blantz:mcpclient` authenticate via `mcp.http.servers[N].headers[M]=X-API-Key: <key>`.
 
 ### Add to Claude Code
 
@@ -326,7 +326,7 @@ Both transports serve the same tool list automatically.
 ## Architecture
 
 ```
-com.lantz:mcpserver (library)
+net.blantz:mcpserver (library)
 ├── McpToolProvider   ← implement this interface
 ├── ToolDefinition    ← describe each tool here
 ├── StdioMcpServer    ← CommandLineRunner (stdio transport)
@@ -355,7 +355,7 @@ Transport selection:
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-webmvc'  // both transports
-implementation 'com.lantz:mcpserver:2.1.1-SNAPSHOT'                 // MCP protocol + auto-config
+implementation 'net.blantz:mcpserver:2.1.1-SNAPSHOT'                 // MCP protocol + auto-config
 ```
 
 Build through the composite build, which substitutes mcpserver's source:

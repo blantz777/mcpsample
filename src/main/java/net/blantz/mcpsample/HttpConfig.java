@@ -13,7 +13,7 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcpsample;
+package net.blantz.mcpsample;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -32,7 +32,7 @@ import org.springframework.context.annotation.Profile;
  *
  * <p>Optional API-key auth: set {@code mcp.api-key} (and optionally {@code mcp.api-key-header},
  * default {@code X-API-Key}) to require that header on every {@code /mcp} request. Left unset by
- * default, so the endpoint is open. Clients built on {@code com.lantz:mcpclient} authenticate via
+ * default, so the endpoint is open. Clients built on {@code net.blantz:mcpclient} authenticate via
  * {@code mcp.http.servers[N].headers[M]=X-API-Key: <key>}.
  *
  * <p>Add to Claude Code (~/.claude/settings.json): { "mcpServers": { "weather": { "type": "http",

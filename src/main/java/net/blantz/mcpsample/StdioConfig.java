@@ -13,10 +13,10 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcpsample;
+package net.blantz.mcpsample;
 
-import com.lantz.mcpserver.config.McpToolProvider;
-import com.lantz.mcpserver.service.StdioMcpServer;
+import net.blantz.mcpserver.config.McpToolProvider;
+import net.blantz.mcpserver.service.StdioMcpServer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;

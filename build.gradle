@@ -9,7 +9,7 @@ appConventions {
     coverageExcludes = ['**/McpSampleApplication.class']
 }
 
-group = 'com.lantz'
+group = 'net.blantz'
 version = '1.0.0'
 
 repositories {
@@ -18,7 +18,7 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'com.lantz:mcpserver:2.1.1-SNAPSHOT'
+    implementation 'net.blantz:mcpserver:2.1.1-SNAPSHOT'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.wiremock:wiremock-standalone:3.0.1'

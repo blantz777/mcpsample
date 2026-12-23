@@ -1,1 +1,1 @@
-Field <com.lantz.mcpsample.ToolProvider.helloWorldEnabled> is annotated with @Value in (ToolProvider.java:0)
+Field <net.blantz.mcpsample.ToolProvider.helloWorldEnabled> is annotated with @Value in (ToolProvider.java:0)

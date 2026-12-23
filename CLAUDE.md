@@ -1,6 +1,6 @@
 # mcpsample — MCP Server Reference Implementation
 
-Reference implementation of an MCP server built on `com.lantz:mcpserver`.
+Reference implementation of an MCP server built on `net.blantz:mcpserver`.
 Supports two transports selected by Spring Boot profile: **stdio** (default) and **http**.
 
 Exposes two tools:
@@ -61,7 +61,7 @@ java -jar build/libs/mcpsample-1.0.0.jar --spring.profiles.active=http
 ## Source layout
 
 ```
-src/main/java/com/lantz/mcpsample/
+src/main/java/net/blantz/mcpsample/
 ├── McpSampleApplication.java    @SpringBootApplication — standard boilerplate only
 ├── ToolProvider.java            @Component implementing McpToolProvider (both profiles)
 ├── Utils.java                   Open-Meteo geocoding/forecast fetch + markdown formatting
@@ -100,7 +100,7 @@ The protocol is handled by mcpserver on the official MCP Java SDK: HTTP negotiat
 value makes `HttpConfig` register `ApiKeyAuthFilter` on `/mcp`, requiring every request to
 carry a matching header (default `X-API-Key`, overridable via `mcp.api-key-header`).
 Requests missing or mismatching the header get `401 Unauthorized`. Demonstrates connecting
-an authenticated client — e.g. `com.lantz:mcpclient`'s `ExternalMcpRegistry` with
+an authenticated client — e.g. `net.blantz:mcpclient`'s `ExternalMcpRegistry` with
 `mcp.http.servers[N].headers[M]=X-API-Key: <key>`.
 
 ## Why logging must go to stderr
@@ -188,7 +188,7 @@ curl -s -X POST http://localhost:8080/mcp "${H[@]}" -H "Mcp-Session-Id: $SID" \
 
 | Dependency | Role |
 |---|---|
-| `com.lantz:mcpserver:2.1.1-SNAPSHOT` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
+| `net.blantz:mcpserver:2.1.1-SNAPSHOT` | MCP protocol (official MCP Java SDK), both transports, auto-configuration |
 | `spring-boot-starter-webmvc` | Web server (HTTP profile) + shared Spring context |
 
 ## ToolProvider

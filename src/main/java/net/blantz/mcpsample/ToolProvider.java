@@ -13,14 +13,14 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcpsample;
+package net.blantz.mcpsample;
 
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.lantz.mcp.api.ToolDefinition;
-import com.lantz.mcp.api.ToolParameter;
-import com.lantz.mcpserver.config.McpToolProvider;
 import java.util.List;
 import java.util.Locale;
+import net.blantz.mcp.api.ToolDefinition;
+import net.blantz.mcp.api.ToolParameter;
+import net.blantz.mcpserver.config.McpToolProvider;
 import org.springframework.stereotype.Component;
 
 /**
